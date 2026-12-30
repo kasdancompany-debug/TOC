@@ -8,6 +8,7 @@ var _phase_t: float = 0.0
 var _clashed: bool = false
 var _t: float = 0.0
 var _logo: Node2D
+var _heroes: Array = []
 
 
 func _ready() -> void:
@@ -29,6 +30,17 @@ func _ready() -> void:
 		world.add_child(tor)
 	_spawn_riders()
 	_build_logo()
+	# four colourful knights in the foreground
+	var looks := [[0, 0], [1, 2], [3, 3], [4, 5]]
+	var xs := [44.0, 108.0, 532.0, 596.0]
+	for i in 4:
+		var p := PlayerInfo.new()
+		p.color_idx = looks[i][0]
+		p.helmet_idx = looks[i][1]
+		p.emblem_idx = i % 4
+		var kv := MenuKit.knight_preview(self, p, Vector2(xs[i], 356), 2)
+		kv.set_facing(1 if xs[i] < 320 else -1)
+		_heroes.append(kv)
 	var v := MenuKit.vbox(self, Vector2(220, 128), 200, 3)
 	var first := MenuKit.button(v, "PLAY TOURNAMENT", func(): _go_mode(Game.Mode.TOURNAMENT))
 	MenuKit.button(v, "ROYAL CHAMPIONSHIP", func(): _go_mode(Game.Mode.CHAMPIONSHIP))
@@ -142,6 +154,12 @@ func _process(delta: float) -> void:
 		(_deco["crows"] as Crows).scare(mid)
 	if _phase_t > 6.0:
 		_spawn_riders()
+	for i in _heroes.size():
+		var kv: KnightVisual = _heroes[i]
+		if _clashed and _phase_t < 3.0:
+			kv.pose_cheer(_t + i * 0.7)
+		else:
+			kv.animate(delta, Vector2.ZERO, true)
 
 
 func _go_mode(m: int) -> void:

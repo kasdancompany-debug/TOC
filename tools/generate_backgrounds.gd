@@ -67,7 +67,12 @@ func mix(a: Color, b: Color, t: float) -> Color:
 
 
 ## Banded sky: flat colour bands with a single 2px checker seam between bands (minimal dither).
-func sky(im: Image, cols: Array, y0: int, y1: int) -> void:
+func sky(im: Image, keys: Array, y0: int, y1: int) -> void:
+	var cols: Array = []
+	for i in keys.size() - 1:
+		cols.append(keys[i])
+		cols.append((keys[i] as Color).lerp(keys[i + 1], 0.5))
+	cols.append(keys[keys.size() - 1])
 	var n := cols.size()
 	var band := float(y1 - y0) / n
 	for y in range(y0, y1):
@@ -288,11 +293,25 @@ func royal_box(im: Image, cx: int, top: int, bottom: int) -> void:
 	poly(im, PackedVector2Array([Vector2(cx - 40, top - 17), Vector2(cx, top - 31), Vector2(cx + 40, top - 17)]), Color8(250, 200, 90))
 	rect(im, cx - 41, top - 16, 4, bottom - top + 16, Color8(150, 100, 30))
 	rect(im, cx + 37, top - 16, 4, bottom - top + 16, Color8(120, 80, 24))
-	# crow crest
-	rect(im, cx - 10, top + 6, 20, 22, K)
-	rect(im, cx - 9, top + 7, 18, 20, Color8(230, 170, 50))
-	rect(im, cx - 8, top + 8, 16, 18, Color8(150, 26, 46))
-	crow_icon(im, cx - 4, top + 13, K)
+	# throne behind the king (the king sprite is placed at runtime)
+	rect(im, cx - 12, top + 2, 24, 30, K)
+	rect(im, cx - 11, top + 3, 22, 28, Color8(200, 150, 40))
+	rect(im, cx - 9, top + 5, 18, 24, Color8(120, 20, 40))
+	for gx in [cx - 30, cx + 22]:
+		# royal guards with halberds
+		rect(im, gx + 3, top - 6, 1, 40, Color8(90, 60, 40))
+		rect(im, gx + 1, top - 8, 5, 3, Color8(200, 206, 220))
+		rect(im, gx - 1, top + 12, 10, 4, K)
+		rect(im, gx, top + 13, 8, 2, Color8(160, 166, 186))
+		rect(im, gx - 1, top + 16, 10, 14, K)
+		rect(im, gx, top + 17, 8, 12, Color8(160, 26, 46))
+		rect(im, gx + 3, top + 17, 2, 12, Color8(230, 180, 60))
+		rect(im, gx, top + 29, 3, 6, Color8(50, 50, 70))
+		rect(im, gx + 5, top + 29, 3, 6, Color8(50, 50, 70))
+	# crow crest above the throne
+	rect(im, cx - 7, top - 27, 14, 12, K)
+	rect(im, cx - 6, top - 26, 12, 10, Color8(150, 26, 46))
+	crow_icon(im, cx - 4, top - 25, K)
 
 
 # ------------------------------------------------------------------ tiles
@@ -415,6 +434,18 @@ func joust_bg(golden: bool) -> void:
 		for x in range(0, 640, 20):
 			rect(f, x + 6, 5, 10, 3, Color8(190, 36, 56) if (x / 20) % 2 == 0 else Color8(240, 236, 220))
 		save(f, "joust_fence")
+		# foreground grass strip with tufts and flowers (depth layer)
+		var fg := img(640, 20)
+		rect(fg, 0, 8, 640, 12, Color8(70, 132, 60))
+		for x in 640:
+			var h := 2 + int(abs(sin(x * 0.7)) * 3) + (2 if x % 11 == 0 else 0)
+			rect(fg, x, 8 - h + 2, 1, h, Color8(84, 150, 68) if x % 3 else Color8(110, 178, 84))
+		for i in 30:
+			var fx := rng.randi_range(4, 636)
+			var c: Color = [Color8(240, 220, 90), Color8(240, 120, 140), Color8(250, 250, 250)][i % 3]
+			rect(fg, fx, 6, 2, 2, c)
+			rect(fg, fx, 8, 1, 3, Color8(60, 110, 50))
+		save(fg, "joust_fg")
 
 
 func rampart_bg() -> void:

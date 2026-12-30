@@ -68,13 +68,34 @@ func build() -> void:
 	crowd.setup([Rect2(2, 172, 246, 64), Rect2(392, 172, 246, 64)], 1.0, 11)
 	world.add_child(crowd)
 	var king := Art.sprite("king", 1, false)
-	king.position = Vector2(312, 226)
+	king.position = Vector2(312, 211)
 	king.z_index = -49
 	world.add_child(king)
 	var fence := Art.sprite("joust_fence", 1, false)
 	fence.position = Vector2(0, 300)
 	fence.z_index = 2
 	world.add_child(fence)
+	var fg := Art.sprite("joust_fg", 1, false)
+	fg.position = Vector2(0, 342)
+	fg.z_index = 6
+	world.add_child(fg)
+	# staging pavilions beside the royal box for knights waiting their turn
+	for px0 in [250.0, 360.0]:
+		var pav := Node2D.new()
+		pav.position = Vector2(px0, 0)
+		pav.z_index = -45
+		pav.draw.connect(func():
+			var k := Color(0.1, 0.06, 0.12)
+			pav.draw_rect(Rect2(-1, 266, 32, 8), k)
+			pav.draw_rect(Rect2(0, 267, 30, 6), Color(0.55, 0.34, 0.18))
+			pav.draw_rect(Rect2(0, 267, 30, 1), Color(0.85, 0.6, 0.3))
+			pav.draw_rect(Rect2(1, 224, 2, 43), Color(0.4, 0.24, 0.12))
+			pav.draw_rect(Rect2(27, 224, 2, 43), Color(0.4, 0.24, 0.12))
+			for i in 6:
+				pav.draw_rect(Rect2(i * 5, 220, 5, 6), UiTheme.CRIMSON if i % 2 == 0 else UiTheme.GOLD)
+				pav.draw_rect(Rect2(i * 5 + 1, 226, 3, 2), UiTheme.CRIMSON if i % 2 == 0 else UiTheme.GOLD)
+			pav.draw_rect(Rect2(-1, 219, 32, 1), k))
+		world.add_child(pav)
 	var ui := CanvasLayer.new()
 	ui.layer = 11
 	add_child(ui)
@@ -82,11 +103,11 @@ func build() -> void:
 	meter.draw.connect(_draw_meter)
 	ui.add_child(meter)
 	bout_label = UiTheme.label("", 16, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
-	bout_label.position = Vector2(0, 30)
+	bout_label.position = Vector2(0, 62)
 	bout_label.size = Vector2(640, 18)
 	ui.add_child(bout_label)
 	pips = UiTheme.label("", 8, UiTheme.GOLD, HORIZONTAL_ALIGNMENT_CENTER)
-	pips.position = Vector2(0, 50)
+	pips.position = Vector2(0, 80)
 	pips.size = Vector2(640, 10)
 	ui.add_child(pips)
 	_plan_bouts()
@@ -596,7 +617,7 @@ func _place_spectators() -> void:
 	for s in spectators:
 		(spectators[s] as Node).queue_free()
 	spectators.clear()
-	var spots := [Vector2(16, 358), Vector2(44, 358), Vector2(596, 358), Vector2(624, 358)]
+	var spots := [Vector2(258, 267), Vector2(272, 267), Vector2(368, 267), Vector2(382, 267)]
 	var i := 0
 	for p in players:
 		if cur.has(p.slot):
@@ -606,7 +627,7 @@ func _place_spectators() -> void:
 		kv.setup(p, true)
 		kv.position = spots[i % 4]
 		kv.set_facing(1 if kv.position.x < 320 else -1)
-		kv.z_index = 6
+		kv.z_index = -44
 		if eliminated.has(p.slot):
 			kv.modulate = Color(0.7, 0.7, 0.7)
 		spectators[p.slot] = kv
@@ -628,12 +649,18 @@ func _update_hud() -> void:
 func _draw_meter() -> void:
 	if phase != "charge" and phase != "ready":
 		return
-	var x0 := 150.0
-	var w := 300.0
-	var y := 342.0
-	meter.draw_rect(Rect2(x0 - 2, y - 2, w + 4, 12), Color(0.1, 0.06, 0.14, 0.85))
-	meter.draw_rect(Rect2(x0, y, w, 8), Color(0.3, 0.24, 0.3))
-	# zones: where the gap will be at the ideal press moment for each action
+	var x0 := 190.0
+	var w := 260.0
+	var y := 44.0
+	var k := Color(0.06, 0.03, 0.08)
+	# ornate frame: dark plate, gold border, iron track
+	meter.draw_rect(Rect2(x0 - 46, y - 6, w + 82, 22), k)
+	meter.draw_rect(Rect2(x0 - 45, y - 5, w + 80, 20), Color(0.16, 0.1, 0.18))
+	meter.draw_rect(Rect2(x0 - 45, y - 5, w + 80, 1), UiTheme.GOLD)
+	meter.draw_rect(Rect2(x0 - 45, y + 14, w + 80, 1), UiTheme.GOLD.darkened(0.3))
+	meter.draw_rect(Rect2(x0 - 1, y - 1, w + 2, 12), k)
+	meter.draw_rect(Rect2(x0, y, w, 10), Color(0.32, 0.3, 0.38))
+	meter.draw_rect(Rect2(x0, y, w, 1), Color(0.46, 0.44, 0.54))
 	var closing := 2.0 * current_speed
 	var acc := 2.0 * accel if current_speed < vmax else 0.0
 	var zone := func(t0: float, t1: float, col: Color) -> void:
@@ -641,18 +668,22 @@ func _draw_meter() -> void:
 		var g1 := closing * t1 + 0.5 * acc * t1 * t1
 		var px0 := x0 + w * clampf(g0 / start_gap, 0.0, 1.0)
 		var px1 := x0 + w * clampf(g1 / start_gap, 0.0, 1.0)
-		meter.draw_rect(Rect2(px0, y, maxf(1.0, px1 - px0), 8), col)
-	zone.call(ATTACK_SWEET - ATTACK_PERFECT, ATTACK_SWEET + ATTACK_PERFECT, Color(0.9, 0.25, 0.25))
-	zone.call(BLOCK_SWEET - BLOCK_PERFECT, BLOCK_SWEET + BLOCK_PERFECT, Color(0.3, 0.55, 1.0, 0.85))
+		meter.draw_rect(Rect2(px0, y, maxf(2.0, px1 - px0), 10), col)
+		meter.draw_rect(Rect2(px0, y, maxf(2.0, px1 - px0), 1), col.lightened(0.4))
+	zone.call(BLOCK_SWEET - BLOCK_PERFECT, BLOCK_SWEET + BLOCK_PERFECT, Color(0.25, 0.5, 1.0))
+	zone.call(ATTACK_SWEET - ATTACK_PERFECT, ATTACK_SWEET + ATTACK_PERFECT, Color(0.95, 0.22, 0.22))
 	var gap := maxf(0.0, gap_to_impact())
-	var mx := x0 + w * clampf(gap / start_gap, 0.0, 1.0)
-	meter.draw_rect(Rect2(mx - 1, y - 3, 3, 14), Color.WHITE)
+	var mx := roundf(x0 + w * clampf(gap / start_gap, 0.0, 1.0))
+	# moving indicator: a little gold lance-tip marker
+	meter.draw_rect(Rect2(mx - 2, y - 4, 5, 18), k)
+	meter.draw_rect(Rect2(mx - 1, y - 3, 3, 16), Color.WHITE)
+	meter.draw_rect(Rect2(mx - 3, y - 5, 7, 2), UiTheme.GOLD)
 	for m in press_marks:
 		var px := x0 + w * clampf(float(m[0]) / start_gap, 0.0, 1.0)
-		meter.draw_rect(Rect2(px, y + 9, 2, 4), m[1])
+		meter.draw_rect(Rect2(px - 1, y + 10, 3, 4), m[1])
 	var f := UiTheme.font
-	meter.draw_string(f, Vector2(x0 - 34, y + 7), "CLASH", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, UiTheme.GOLD)
-	meter.draw_rect(Rect2(x0 + w + 8, y, 6, 6), Color(0.9, 0.25, 0.25))
-	meter.draw_string(f, Vector2(x0 + w + 16, y + 7), "ATTACK", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 0.6, 0.55))
-	meter.draw_rect(Rect2(x0 + w + 58, y, 6, 6), Color(0.3, 0.55, 1.0))
-	meter.draw_string(f, Vector2(x0 + w + 66, y + 7), "BLOCK", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.6, 0.78, 1))
+	meter.draw_string(f, Vector2(x0 - 41, y + 8), "CLASH", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, UiTheme.GOLD)
+	meter.draw_rect(Rect2(x0 + w + 6, y + 0, 5, 5), Color(0.95, 0.22, 0.22))
+	meter.draw_string(f, Vector2(x0 + w + 13, y + 6), "ATK", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 0.6, 0.55))
+	meter.draw_rect(Rect2(x0 + w + 6, y + 7, 5, 5), Color(0.25, 0.5, 1.0))
+	meter.draw_string(f, Vector2(x0 + w + 13, y + 13), "BLK", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.6, 0.78, 1))

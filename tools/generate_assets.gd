@@ -610,7 +610,6 @@ func gen_horse() -> void:
 	poly(body, P.call([Vector2(41, 0.5), Vector2(43, 4), Vector2(40, 4)]), hc)
 	for i in 10:
 		rect(body, int((38 - i / 3.0) * k), int((3 + i * 1.6) * k), 4, 3, PAL["b"])
-	poly(body, P.call([Vector2(8, 15), Vector2(2, 22), Vector2(3, 30), Vector2(7, 24), Vector2(10, 17)]), PAL["b"])
 	for y in H:
 		for x in W:
 			var c := body.get_pixel(x, y)
