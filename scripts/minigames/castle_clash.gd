@@ -49,6 +49,7 @@ func build_arena() -> void:
 
 
 func setup_decor() -> void:
+	world.add_child(Ambience.new().setup("fireflies"))
 	fx.floor_y = 400.0
 	crows.add_perch(Vector2(27, 96), false)
 	crows.add_perch(Vector2(613, 96), true)
@@ -183,6 +184,9 @@ func _explode(p: Vector2) -> void:
 	Sound.play("boom")
 	shake(5.0)
 	fx.burst(p, 26, [Color(1, 0.7, 0.2), Color(1, 0.4, 0.1), Color(0.3, 0.28, 0.3)], 40, 180, 200.0, 0.6, 2)
+	fx.explosion(p, 1.6, Color(1, 0.55, 0.2))
+	fx.smoke(p, 6, Color(0.35, 0.32, 0.38, 0.8), 9.0)
+	Fx.kick(Vector2(0, 1.4))
 	fx.dust(p, 10)
 	for k in knights:
 		var kn: Knight = k

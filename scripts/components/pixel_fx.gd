@@ -6,6 +6,8 @@ var floor_y: float = 330.0
 var _p: Array = []      # particles: [pos, vel, color, life, max_life, size, gravity, drag]
 var _debris: Array = [] # {node, vel, spin, life, bounce}
 var _stars: Array = []  # [pos, life, size, color]
+var _rings: Array = []  # [pos, life, max_life, radius, color, thickness]
+var _smoke: Array = []  # [pos, vel, life, max_life, r0, r1, color]
 
 
 func _ready() -> void:
@@ -26,6 +28,33 @@ func burst(pos: Vector2, count: int, colors: Array, speed_min: float, speed_max:
 ## Four-point impact star (pixel cross): the smack of a landed hit.
 func star(pos: Vector2, size: float = 10.0, color: Color = Color.WHITE) -> void:
 	_stars.append([pos.floor(), 0.14, size, color])
+
+
+## Expanding shockwave ring.
+func ring(pos: Vector2, radius: float = 18.0, color: Color = Color.WHITE, life: float = 0.22, thickness: float = 2.0) -> void:
+	_rings.append([pos.floor(), life, life, radius, color, thickness])
+
+
+## Soft smoke puff that grows and fades.
+func smoke(pos: Vector2, count: int = 4, color: Color = Color(0.85, 0.82, 0.78, 0.8), size: float = 5.0) -> void:
+	for i in count:
+		var v := Vector2(randf_range(-30, 30), randf_range(-40, -10))
+		var l := randf_range(0.35, 0.6)
+		_smoke.append([pos + Vector2(randf_range(-4, 4), randf_range(-3, 3)), v, l, l, size * 0.5, size * randf_range(1.0, 1.6), color])
+
+
+## A mini explosion: flash star, shockwave ring, sparks, debris pixels and smoke.
+func explosion(pos: Vector2, scale: float = 1.0, color: Color = Color(1, 0.75, 0.3)) -> void:
+	star(pos, 10.0 * scale, Color.WHITE)
+	ring(pos, 16.0 * scale, color, 0.25, 2.0)
+	ring(pos, 9.0 * scale, Color.WHITE, 0.15, 1.0)
+	burst(pos, int(14 * scale), [Color.WHITE, color, color.darkened(0.3)], 60 * scale, 200 * scale, 350.0, 0.45, 2)
+	smoke(pos, int(3 * scale) + 1, Color(0.8, 0.76, 0.72, 0.7), 6.0 * scale)
+
+
+## Pixel trail behind fast-moving knights.
+func trail(pos: Vector2, color: Color) -> void:
+	_p.append([pos + Vector2(randf_range(-3, 3), randf_range(-14, -4)), Vector2.ZERO, color, 0.22, 0.22, 2, 0.0, 0.0])
 
 
 func dust(pos: Vector2, count: int = 8) -> void:
@@ -98,6 +127,23 @@ func _physics_process(delta: float) -> void:
 		p[1] = v
 		p[0] = (p[0] as Vector2) + v * delta
 		i += 1
+	var ri := 0
+	while ri < _rings.size():
+		_rings[ri][1] -= delta
+		if _rings[ri][1] <= 0.0:
+			_rings.remove_at(ri)
+			continue
+		ri += 1
+	var mi := 0
+	while mi < _smoke.size():
+		var sm: Array = _smoke[mi]
+		sm[2] -= delta
+		if sm[2] <= 0.0:
+			_smoke.remove_at(mi)
+			continue
+		sm[1] = (sm[1] as Vector2) * maxf(0.0, 1.0 - 3.0 * delta)
+		sm[0] = (sm[0] as Vector2) + (sm[1] as Vector2) * delta
+		mi += 1
 	var si := 0
 	while si < _stars.size():
 		_stars[si][1] -= delta
@@ -135,6 +181,18 @@ func _physics_process(delta: float) -> void:
 
 
 func _draw() -> void:
+	for sm in _smoke:
+		var t: float = 1.0 - sm[2] / sm[3]
+		var r: float = lerpf(sm[4], sm[5], t)
+		var c: Color = sm[6]
+		c.a *= 1.0 - t
+		draw_circle((sm[0] as Vector2).floor(), roundf(r), c)
+	for rg in _rings:
+		var t: float = 1.0 - rg[1] / rg[2]
+		var r: float = rg[3] * (0.3 + 0.7 * sqrt(t))
+		var c: Color = rg[4]
+		c.a *= 1.0 - t
+		draw_arc((rg[0] as Vector2), roundf(r), 0, TAU, 24, c, rg[5])
 	for st in _stars:
 		var t: float = st[1] / 0.14
 		var sz: float = st[2] * (0.6 + 0.6 * (1.0 - t))
@@ -154,6 +212,8 @@ func _draw() -> void:
 
 func clear_all() -> void:
 	_p.clear()
+	_rings.clear()
+	_smoke.clear()
 	for d in _debris:
 		if is_instance_valid(d["node"]):
 			(d["node"] as Node).queue_free()

@@ -135,6 +135,9 @@ func _on_fell(k: Knight) -> void:
 	fx.burst(Vector2(k.global_position.x, kill_y - 60), 20, [Color(0.6, 0.8, 1), Color.WHITE], 60, 160, 400.0, 0.7, 2, Vector2.UP, 0.5)
 	Sound.play("splash")
 	Sound.play("fall", -6.0)
+	fx.ring(Vector2(k.global_position.x, kill_y - 84), 24.0, Color(0.7, 0.9, 1, 0.8), 0.35, 2.0)
+	fx.burst(Vector2(k.global_position.x, kill_y - 84), 26, [Color(0.6, 0.8, 1), Color.WHITE], 80, 220, 500.0, 0.8, 2, Vector2.UP, 0.4)
+	Fx.kick(Vector2(0, 1.0))
 	if k.last_hit_by >= 0 and elapsed - k.last_hit_time < 5.0:
 		Game.add_stat(k.last_hit_by, "ring_outs")
 	k.state = Knight.S.KO

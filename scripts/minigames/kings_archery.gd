@@ -82,6 +82,7 @@ func _archer_spots(n: int) -> Array:
 
 
 func setup_decor() -> void:
+	world.add_child(Ambience.new().setup("pollen"))
 	fx.floor_y = 326.0
 	for x in [40.0, 600.0]:
 		crows.add_perch(Vector2(x, 210), x > 320)
@@ -253,6 +254,8 @@ func _hit_target(t: Dictionary, ar: Dictionary, dist: float) -> void:
 	for k in 5:
 		fx.debris("splinter", pos, Vector2(randf_range(-90, 90), randf_range(-160, -40)), randf_range(-15, 15), 1.0)
 	fx.burst(pos, 12 if pts < 5 else 26, [Color.WHITE, col, UiTheme.GOLD], 40, 130, 200.0, 0.5, 1)
+	fx.explosion(pos, 0.7 if pts < 5 else 1.3, col)
+	Fx.kick(Vector2(0, -0.4 if pts < 5 else -0.9))
 	(t["node"] as Node).queue_free()
 	targets.erase(t)
 

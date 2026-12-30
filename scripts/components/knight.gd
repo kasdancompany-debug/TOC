@@ -56,6 +56,9 @@ var last_hit_by: int = -1
 var last_hit_time: float = -99.0
 var _bar: Node2D
 var _slash: Node2D
+var _shadow: Node2D
+var _dust_t: float = 0.0
+var _fall_speed: float = 0.0
 
 
 func setup(p: PlayerInfo, c: KnightController, st: KnightStats, mode: int) -> void:
@@ -72,6 +75,10 @@ func setup(p: PlayerInfo, c: KnightController, st: KnightStats, mode: int) -> vo
 	shape.shape = r
 	shape.position = Vector2(0, -13)
 	add_child(shape)
+	_shadow = Node2D.new()
+	_shadow.z_index = -1
+	_shadow.draw.connect(_draw_shadow)
+	add_child(_shadow)
 	visual = KnightVisual.new()
 	add_child(visual)
 	visual.setup(p, true)
@@ -214,13 +221,28 @@ func step(delta: float) -> void:
 			g *= stats.low_jump_multiplier
 		velocity.y = minf(velocity.y + g * delta, stats.max_fall if state != S.HITSTUN else 700.0)
 
+	if not on_floor:
+		_fall_speed = maxf(_fall_speed, velocity.y)
 	move_and_slide()
 	var now_floor := is_on_floor()
 	if now_floor and not _was_floor:
-		arena.fx.dust(global_position, 5)
-		Sound.play("land", -10.0)
-		visual.land_squash()
+		var heavy := _fall_speed > 380.0
+		arena.fx.dust(global_position, 9 if heavy else 5)
+		if heavy:
+			arena.fx.ring(global_position + Vector2(0, -1), 14.0, Color(1, 1, 1, 0.5), 0.18, 1.0)
+		Sound.play("land", -6.0 if heavy else -10.0)
+		visual.land_squash(_fall_speed / 380.0)
+		_fall_speed = 0.0
 	_was_floor = now_floor
+	# running dust puffs and launch trails
+	if now_floor and absf(velocity.x) > stats.run_speed * 0.8 and state == S.NORMAL:
+		_dust_t -= delta
+		if _dust_t <= 0.0:
+			_dust_t = 0.16
+			arena.fx.burst(global_position + Vector2(-facing * 5, 0), 2, [Color(0.9, 0.85, 0.75, 0.8)], 10, 30, -10.0, 0.3, 2, Vector2(-facing, -0.5), 0.5, 2.0)
+	if state == S.HITSTUN and velocity.length() > 260.0:
+		arena.fx.trail(global_position, info.ui_color())
+	_shadow.queue_redraw()
 	_update_visual(delta)
 
 
@@ -257,6 +279,9 @@ func _start_attack(kind: String) -> void:
 		"bash":
 			_timing = stats.bash_timing
 	Sound.play("swing" if kind != "bash" else "block", -4.0, 0.08)
+	visual.lunge()
+	if kind == "side" and is_on_floor():
+		velocity.x += facing * 70.0
 
 
 func _guard_break() -> void:
@@ -325,6 +350,7 @@ func receive_hit(attacker: Knight, kind: String) -> String:
 		DamageMode.STUN:
 			invuln = 0.45
 	visual.flash(0.08)
+	visual.jitter(0.14)
 	if lethal:
 		knock_out(velocity)
 	return "hit"
@@ -358,6 +384,7 @@ func knock_out(launch: Vector2) -> void:
 	velocity = launch
 	collision_mask = 0
 	visual.pop_helmet(arena.fx, Vector2(launch.x * 0.5, -300))
+	arena.fx.explosion(global_position + Vector2(0, -14), 1.3, info.ui_color())
 	knocked_out.emit(self)
 
 
@@ -460,6 +487,19 @@ func _draw_slash() -> void:
 		"bash":
 			for i in 4:
 				_slash.draw_rect(Rect2(Vector2((-14 - i * 5) * f, -24 + i * 6), Vector2(8 * f, 1)).abs(), col)
+
+
+## Ground shadow that shrinks with height so jumps read clearly.
+func _draw_shadow() -> void:
+	if not is_alive() or not visible:
+		return
+	var g: float = arena.ground_below(global_position + Vector2(0, -2), 160.0)
+	if g == INF:
+		return
+	var h := g - global_position.y
+	var w := clampf(12.0 - h * 0.06, 4.0, 12.0)
+	_shadow.draw_rect(Rect2(-w, h - 1, w * 2, 2), Color(0, 0, 0, clampf(0.35 - h * 0.002, 0.1, 0.35)))
+	_shadow.draw_rect(Rect2(-w + 2, h - 2, w * 2 - 4, 1), Color(0, 0, 0, clampf(0.25 - h * 0.002, 0.05, 0.25)))
 
 
 func _draw_bar() -> void:

@@ -94,6 +94,7 @@ func build_arena() -> void:
 
 
 func setup_decor() -> void:
+	world.add_child(Ambience.new().setup("motes"))
 	fx.floor_y = 320.0
 	crows.add_perch(Vector2(270, 142), false)
 	crows.add_perch(Vector2(600, 40), true)
@@ -182,6 +183,8 @@ func _grab(k: Knight) -> void:
 	_camping = false
 	Sound.play("crown")
 	fx.sparks(crown_pos, 10)
+	fx.ring(crown_pos, 20.0, UiTheme.GOLD, 0.3, 2.0)
+	fx.burst(crown_pos, 16, [UiTheme.GOLD, Color.WHITE], 40, 120, 100.0, 0.5, 1)
 	fx.text(k.global_position + Vector2(0, -44), "%s HAS THE CROWN!" % k.info.display_name(), k.info.ui_color())
 	if crowd:
 		crowd.cheer(0.5)

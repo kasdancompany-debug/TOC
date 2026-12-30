@@ -114,6 +114,7 @@ func build() -> void:
 
 
 func setup_decor() -> void:
+	world.add_child(Ambience.new().setup("pollen"))
 	fx.floor_y = 330.0
 	for x in [30.0, 128.0, 210.0, 430.0, 515.0, 610.0]:
 		crows.add_perch(Vector2(x, 164), randf() < 0.5)
@@ -498,6 +499,8 @@ func _present(results: Dictionary, pts: Dictionary, unhorsed: Dictionary) -> voi
 			else:
 				r.break_lance()
 				_splinters(r.lance_tip_global(), r.facing)
+				fx.explosion(r.lance_tip_global(), 1.1, Color(1, 0.8, 0.4))
+				Fx.kick(Vector2(-r.facing, -0.2) * 1.2)
 				Sound.play("splinter")
 				Sound.play("hit", -2.0)
 		if unhorsed[cur[1 - lane]]:
@@ -506,6 +509,8 @@ func _present(results: Dictionary, pts: Dictionary, unhorsed: Dictionary) -> voi
 		if unhorsed[cur[lane]]:
 			_unhorse(lane)
 	if big:
+		fx.explosion(mid, 1.8, UiTheme.GOLD)
+		fx.ring(mid, 40.0, Color.WHITE, 0.35, 2.0)
 		Fx.hitstop(0.14)
 		Fx.flash(Color(1, 1, 1, 0.5), 0.1)
 		shake(6.0)
@@ -563,6 +568,8 @@ func _update_falling(delta: float) -> void:
 			n.rotation = signf(float(f["spin"])) * PI * 0.5
 			f["landed"] = true
 			fx.dust(n.position, 14)
+			fx.smoke(n.position, 5, Color(0.86, 0.76, 0.6, 0.8), 7.0)
+			fx.ring(n.position, 22.0, Color(1, 1, 1, 0.5), 0.25, 1.0)
 			Sound.play("land")
 			Sound.play("aww", -8.0)
 			shake(2.0)

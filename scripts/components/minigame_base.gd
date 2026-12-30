@@ -28,6 +28,9 @@ var _resume_guard: float = 0.0
 var _zoom: float = 1.0
 var _zoom_center := Vector2(320, 180)
 var _zoom_tween: Tween
+var _kick := Vector2.ZERO
+var _kick_vel := Vector2.ZERO
+var _shake_t: float = 0.0
 
 
 func _ready() -> void:
@@ -69,6 +72,8 @@ func _ready() -> void:
 	pause_menu.cpu_takeover_requested.connect(_cpu_takeover)
 	Fx.shake_requested.connect(_on_shake)
 	Fx.flash_requested.connect(_on_flash)
+	Fx.kick_requested.connect(func(d: Vector2): _kick_vel += d * 60.0)
+	_add_vignette()
 	Inputs.device_disconnected.connect(_on_device_disconnected)
 	Inputs.device_connected.connect(_on_device_connected)
 	if Game.EVENTS.has(Game.current_event()):
@@ -174,11 +179,17 @@ func _physics_process(delta: float) -> void:
 	if state == "play" and elapsed > round_time + 120.0:
 		push_warning("Round exceeded safety limit; forcing end")
 		force_end()
+	# trauma shake (smooth noise, quadratic falloff) + spring-damped directional kick
 	var off := Vector2.ZERO
+	_shake_t += delta * 40.0
 	if _shake > 0.0:
-		_shake = move_toward(_shake, 0.0, delta * 30.0)
-		off = Vector2(randf_range(-_shake, _shake), randf_range(-_shake, _shake)).round()
-	_apply_camera(off)
+		_shake = move_toward(_shake, 0.0, delta * 18.0)
+		var amt := _shake * _shake / 6.0
+		off = Vector2(sin(_shake_t * 1.7) + sin(_shake_t * 3.1) * 0.5, cos(_shake_t * 1.3) + sin(_shake_t * 2.7) * 0.5) * amt * 0.7
+	_kick_vel += -_kick * 900.0 * delta
+	_kick_vel *= maxf(0.0, 1.0 - 14.0 * delta)
+	_kick += _kick_vel * delta
+	_apply_camera((off + _kick).round())
 
 
 func _apply_camera(off: Vector2) -> void:
@@ -245,6 +256,21 @@ func ctrl(slot: int) -> KnightController:
 
 func shake(amount: float) -> void:
 	Fx.shake(amount)
+
+
+func _add_vignette() -> void:
+	var v := Node2D.new()
+	v.draw.connect(func():
+		for i in 6:
+			var a := 0.05 * (6 - i) / 6.0
+			v.draw_rect(Rect2(0, 0, 640, 2 + i * 2), Color(0.05, 0.02, 0.08, a))
+			v.draw_rect(Rect2(0, 358 - i * 2, 640, 2 + i * 2), Color(0.05, 0.02, 0.08, a))
+			v.draw_rect(Rect2(0, 0, 3 + i * 3, 360), Color(0.05, 0.02, 0.08, a))
+			v.draw_rect(Rect2(637 - i * 3, 0, 3 + i * 3, 360), Color(0.05, 0.02, 0.08, a)))
+	var cl := CanvasLayer.new()
+	cl.layer = 9
+	cl.add_child(v)
+	add_child(cl)
 
 
 func _on_shake(amount: float) -> void:

@@ -104,6 +104,12 @@ func poll() -> void:
 			for a in ACTIONS:
 				h[a] = _any_key(map[a])
 			mv = Vector2(float(h["right"]) - float(h["left"]), float(h["down"]) - float(h["up"]))
+			if d == KB_A:
+				# mouse buttons double as attack / block for the left-keyboard player
+				if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+					h["attack"] = true
+				if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+					h["block"] = true
 		else:
 			var stick := Vector2(Input.get_joy_axis(d, JOY_AXIS_LEFT_X), Input.get_joy_axis(d, JOY_AXIS_LEFT_Y))
 			if stick.length() < DEADZONE:

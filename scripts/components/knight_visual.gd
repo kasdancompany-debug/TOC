@@ -35,6 +35,8 @@ var _run_t: float = 0.0
 var _bob: float = 0.0
 var _flash_t: float = 0.0
 var _squash: float = 0.0
+var _jitter: float = 0.0
+var _lunge: float = 0.0
 var helmet_off: bool = false
 
 
@@ -146,8 +148,18 @@ func set_mounted(m: bool) -> void:
 	cape_cloth.frame = cape_line.frame
 
 
-func land_squash() -> void:
-	_squash = 1.0
+func land_squash(strength: float = 1.0) -> void:
+	_squash = clampf(strength, 0.3, 1.6)
+
+
+## Shake the sprite in place (used during hit-stop so the victim "vibrates").
+func jitter(t: float = 0.12) -> void:
+	_jitter = t
+
+
+## Quick forward lean on attacks.
+func lunge() -> void:
+	_lunge = 1.0
 
 
 ## Per-frame animation for platform knights.
@@ -183,10 +195,18 @@ func animate(delta: float, vel: Vector2, on_floor: bool) -> void:
 	# squash & stretch (integer-ish so pixels stay readable)
 	if _squash > 0.0:
 		_squash = maxf(0.0, _squash - delta * 8.0)
-	var sy := 1.0 - 0.15 * _squash
+	var sy := 1.0 - 0.22 * _squash
 	if not on_floor and not mounted:
-		sy = 1.0 + clampf(-vel.y / 3000.0, -0.05, 0.08)
+		sy = 1.0 + clampf(-vel.y / 2200.0, -0.08, 0.16)
 	rig.scale = Vector2(facing * (2.0 - sy), sy)
+	var jx := 0.0
+	if _jitter > 0.0:
+		_jitter -= delta
+		jx = (2.0 if fmod(_jitter, 0.04) < 0.02 else -2.0)
+	if _lunge > 0.0:
+		_lunge = maxf(0.0, _lunge - delta * 7.0)
+	rig.position.x = jx + roundf(_lunge * 3.0) * facing
+	rig.skew = -0.12 * _lunge * facing
 	if _flash_t > 0.0:
 		_flash_t -= delta
 		if _flash_t <= 0.0:

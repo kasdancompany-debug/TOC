@@ -63,6 +63,7 @@ func build_arena() -> void:
 
 
 func setup_decor() -> void:
+	world.add_child(Ambience.new().setup("embers"))
 	fx.floor_y = 320.0
 	crows.add_perch(Vector2(300, 124), false)
 	crows.add_perch(Vector2(600, 40), true)

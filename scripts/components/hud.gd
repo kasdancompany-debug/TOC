@@ -120,10 +120,25 @@ func set_value(slot: int, text: String, color: Color = Color.WHITE, sub_text: St
 		return
 	var l: Label = panels[slot]["value"]
 	if l.text != text:
+		var was := l.text
 		l.text = text
 		l.add_theme_font_size_override("font_size", 16 if text.length() <= 6 else 8)
+		if was != "":
+			_pop(panels[slot]["root"])
 	l.add_theme_color_override("font_color", color)
 	(panels[slot]["sub"] as Label).text = sub_text
+
+
+## Little bounce on the panel when its number changes.
+func _pop(c: Control) -> void:
+	if c.has_meta("popping"):
+		return
+	c.set_meta("popping", true)
+	var y0 := 2.0
+	var t := create_tween().set_ignore_time_scale(true)
+	t.tween_property(c, "position:y", y0 + 3.0, 0.05)
+	t.tween_property(c, "position:y", y0, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_callback(func(): c.remove_meta("popping"))
 
 
 func set_hearts(slot: int, hp: int, max_hp: int, lives: int = -1) -> void:
@@ -133,7 +148,11 @@ func set_hearts(slot: int, hp: int, max_hp: int, lives: int = -1) -> void:
 	var key := "%d/%d/%d" % [hp, max_hp, lives]
 	if h.get_meta("key", "") == key:
 		return
+	var had := h.get_meta("had", -1) as int
 	h.set_meta("key", key)
+	h.set_meta("had", hp)
+	if had >= 0 and had != hp:
+		_pop(panels[slot]["root"])
 	for c in h.get_children():
 		c.queue_free()
 	for i in max_hp:

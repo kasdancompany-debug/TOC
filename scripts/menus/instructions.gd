@@ -39,7 +39,7 @@ func _ready() -> void:
 		l.size = Vector2(480, 10)
 		panel.add_child(l)
 		y += 18
-	var ctl := UiTheme.label("PAD: STICK MOVE  A JUMP  X ATTACK  B BLOCK  START PAUSE\nKEYS: WASD  SPACE JUMP  F ATTACK  G BLOCK  ESC PAUSE   |   P2 KEYS: ARROWS  . JUMP  , ATTACK  M BLOCK", 8, Color(0.35, 0.2, 0.12), HORIZONTAL_ALIGNMENT_CENTER)
+	var ctl := UiTheme.label("PAD: STICK MOVE  A JUMP  X ATTACK  B BLOCK  START PAUSE\nKEYS: WASD  SPACE JUMP  F/CLICK ATTACK  G/R-CLICK BLOCK  ESC PAUSE   |   P2 KEYS: ARROWS  . JUMP  , ATTACK  M BLOCK", 8, Color(0.35, 0.2, 0.12), HORIZONTAL_ALIGNMENT_CENTER)
 	ctl.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
 	ctl.position = Vector2(0, 66)
 	ctl.size = Vector2(480, 30)

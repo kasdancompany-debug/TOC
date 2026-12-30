@@ -10,8 +10,8 @@ func _ready() -> void:
 		["", "GAMEPAD", "KEYBOARD (P1)", "KEYBOARD (P2)"],
 		["MOVE / AIM", "STICK / D-PAD", "W A S D", "ARROW KEYS"],
 		["JUMP / CONFIRM", "A  (CROSS)", "SPACE", ". (PERIOD)"],
-		["ATTACK", "X  (SQUARE)", "F", ", (COMMA)"],
-		["BLOCK / BACK", "B  (CIRCLE) / BUMPERS", "G", "M"],
+		["ATTACK", "X  (SQUARE)", "F / LEFT CLICK", ", (COMMA)"],
+		["BLOCK / BACK", "B  (CIRCLE) / BUMPERS", "G / RIGHT CLICK", "M"],
 		["PAUSE", "START / OPTIONS", "ESC", "BACKSPACE"],
 	]
 	var y := 8

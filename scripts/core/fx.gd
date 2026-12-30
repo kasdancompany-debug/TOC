@@ -4,6 +4,7 @@ extends Node
 
 signal shake_requested(amount: float)
 signal flash_requested(color: Color, duration: float)
+signal kick_requested(direction: Vector2)
 
 var base_scale: float = 1.0
 var _token: int = 0
@@ -46,6 +47,12 @@ func reset() -> void:
 func shake(amount: float) -> void:
 	if Settings.screen_shake:
 		shake_requested.emit(amount)
+
+
+## Punches the camera a few pixels in a direction; it springs back.
+func kick(direction: Vector2) -> void:
+	if Settings.screen_shake:
+		kick_requested.emit(direction)
 
 
 func flash(color: Color = Color(1, 1, 1, 0.6), duration: float = 0.08) -> void:
