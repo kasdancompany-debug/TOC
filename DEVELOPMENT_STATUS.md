@@ -12,13 +12,15 @@ _Last updated: 2026-12-30_
 - Visual pass 1: knights ~32px with capes, framed arenas, v2 backgrounds, container HUD, ribbons, slash arcs, impact stars.
 - Automated: unit tests + CPU sims of every event (2/3/4 knights), tournaments and a championship — 113/113 passing.
 
-## In progress
-- Commercial art direction pass (Royal Joust as benchmark): horse anatomy/gallop, throne + guards, waiting pavilion, framed clash meter, sprite spectators.
+- Royal Joust benchmark polish: articulated gallop, tail/hem/mane motion, throne + guards, staging pavilions, framed meter; title screen with four knights.
+- **Windows x86-64 release build** exported to `builds/windows/TournamentOfCrows.exe` (106 MB, PCK embedded) and launched successfully to the main menu.
+- Docs: README, GAME_DESIGN, ART_BIBLE, RELEASE_CHECKLIST, ASSET_LICENSES, KNOWN_ISSUES, FUTURE_IDEAS, docs/ (Steam, porting, AI disclosure, external asset requests), marketing/.
 
-## Remaining
-- Apply benchmark polish to the other four arenas; title screen with four knights.
-- Windows export: **blocked on export templates** (not installed; needs Godot 4.8 templates download, ~1 GB, user approval).
-- Release docs: ASSET_LICENSES, RELEASE_CHECKLIST, STEAM deployment guide, marketing folder, AI-content disclosure.
+## Next (polish backlog, highest impact first)
+1. Human playtest pass; tune joust windows, Castle Clash knockback, CPU difficulty.
+2. Treasure chamber dressing (curtains, chandeliers, stained glass), archery tents/fencing, clash mist + torches.
+3. Victory/defeat character poses in platform events; hand-drawn horse/logo if an artist is available (docs/EXTERNAL_ASSET_REQUESTS.md).
+4. Custom exe icon (configure rcedit) and rename the project folder to TOURNAMENT OF CROWS.
 
 ## Requires human testing
 - Fun/balance, feel of joust timing windows, real gamepads (Xbox/PS), 2 keyboards + pads, disconnect/reconnect, Steam Remote Play, Steam Deck, multiple monitors/resolutions.
