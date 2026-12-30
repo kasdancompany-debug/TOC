@@ -3,7 +3,7 @@ extends PlatformArena
 ## KNIGHT FIGHT - last knight standing. 2 lives x 3 hearts.
 ## Time-up: remaining lives, then hearts decide; a tie at the top goes to sudden death.
 
-const SPIKES := [Rect2(176, 312, 32, 8), Rect2(432, 312, 32, 8)]
+const SPIKES := [Rect2(168, 310, 32, 10), Rect2(440, 310, 32, 10)]
 
 var sudden_death: bool = false
 
@@ -18,48 +18,55 @@ func build_arena() -> void:
 	add_background("bg_rampart")
 	crowd = Crowd.new()
 	crowd.z_index = -60
-	crowd.setup([Rect2(0, 246, 640, 18)], 0.9, 21)
+	crowd.setup([Rect2(84, 252, 88, 18), Rect2(276, 252, 88, 18), Rect2(468, 252, 88, 18)], 1.0, 21)
 	world.add_child(crowd)
 	ArenaBuilder.solid(world, Rect2(0, 320, 640, 60), "tile_stone", "tile_stone_grass")
+	ArenaBuilder.solid(world, Rect2(0, 48, 24, 272))
+	ArenaBuilder.solid(world, Rect2(616, 48, 24, 272))
+	ArenaBuilder.solid(world, Rect2(0, 32, 120, 16))
+	ArenaBuilder.solid(world, Rect2(520, 32, 120, 16))
 	ArenaBuilder.wall(world, Rect2(-20, -80, 20, 460))
 	ArenaBuilder.wall(world, Rect2(640, -80, 20, 460))
-	ArenaBuilder.oneway(world, Rect2(70, 272, 110, 8))
-	ArenaBuilder.oneway(world, Rect2(460, 272, 110, 8))
-	ArenaBuilder.oneway(world, Rect2(250, 222, 140, 8))
-	ArenaBuilder.oneway(world, Rect2(36, 172, 100, 8))
-	ArenaBuilder.oneway(world, Rect2(504, 172, 100, 8))
-	ArenaBuilder.solid(world, Rect2(296, 140, 48, 16), "tile_stone", "tile_stone_top")
+	ArenaBuilder.solid(world, Rect2(256, 276, 128, 44))
+	ArenaBuilder.solid(world, Rect2(24, 228, 88, 16))
+	ArenaBuilder.solid(world, Rect2(528, 228, 88, 16))
+	ArenaBuilder.oneway(world, Rect2(136, 186, 96, 8))
+	ArenaBuilder.oneway(world, Rect2(408, 186, 96, 8))
+	ArenaBuilder.solid(world, Rect2(264, 132, 112, 16))
+	ArenaBuilder.oneway(world, Rect2(24, 128, 72, 8))
+	ArenaBuilder.oneway(world, Rect2(544, 128, 72, 8))
 	for r in SPIKES:
 		var sp := Sprite2D.new()
 		sp.texture = Art.tex("spikes")
 		sp.centered = false
 		sp.region_enabled = true
-		sp.region_rect = Rect2(0, 0, r.size.x, 8)
+		sp.region_rect = Rect2(0, 0, r.size.x, 10)
 		sp.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 		sp.position = r.position
 		sp.z_index = 11
 		world.add_child(sp)
-	for x in [96.0, 300.0, 520.0]:
+	for i in 2:
 		var b := Banner.new()
-		b.position = Vector2(x, 276)
-		b.w = 16
-		b.h = 30
-		b.z_index = -55
-		b.color = [Color(0.72, 0.12, 0.2), Color(0.1, 0.08, 0.14), Color(0.72, 0.12, 0.2)][[96.0, 300.0, 520.0].find(x)]
+		b.position = Vector2(284 + i * 58, 149)
+		b.w = 14
+		b.h = 26
+		b.z_index = -5
+		b.color = [Color(0.72, 0.12, 0.2), Color(0.1, 0.08, 0.14)][i]
 		world.add_child(b)
-	for x in [40.0, 210.0, 430.0, 600.0]:
+	for x in [216.0, 424.0]:
 		var t := Torch.new()
-		t.position = Vector2(x, 290)
+		t.position = Vector2(x, 262)
 		t.z_index = -55
 		world.add_child(t)
-	spawn_points = [Vector2(125, 262), Vector2(515, 262), Vector2(290, 212), Vector2(350, 212)]
+	spawn_points = [Vector2(68, 220), Vector2(572, 220), Vector2(300, 268), Vector2(340, 268)]
 	kill_y = 460.0
 
 
 func setup_decor() -> void:
 	fx.floor_y = 320.0
-	for x in [52.0, 318.0, 560.0]:
-		crows.add_perch(Vector2(x, 164 if x != 318.0 else 132), randf() < 0.5)
+	crows.add_perch(Vector2(300, 124), false)
+	crows.add_perch(Vector2(600, 40), true)
+	crows.add_perch(Vector2(40, 40), false)
 
 
 func respawn_point(_k: Knight) -> Vector2:

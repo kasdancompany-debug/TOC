@@ -5,6 +5,7 @@ extends Node2D
 var floor_y: float = 330.0
 var _p: Array = []      # particles: [pos, vel, color, life, max_life, size, gravity, drag]
 var _debris: Array = [] # {node, vel, spin, life, bounce}
+var _stars: Array = []  # [pos, life, size, color]
 
 
 func _ready() -> void:
@@ -20,6 +21,11 @@ func burst(pos: Vector2, count: int, colors: Array, speed_min: float, speed_max:
 		var v := Vector2.from_angle(a) * randf_range(speed_min, speed_max)
 		var l := life * randf_range(0.6, 1.2)
 		_p.append([pos, v, colors[randi() % colors.size()], l, l, size, gravity, drag])
+
+
+## Four-point impact star (pixel cross): the smack of a landed hit.
+func star(pos: Vector2, size: float = 10.0, color: Color = Color.WHITE) -> void:
+	_stars.append([pos.floor(), 0.14, size, color])
 
 
 func dust(pos: Vector2, count: int = 8) -> void:
@@ -92,6 +98,13 @@ func _physics_process(delta: float) -> void:
 		p[1] = v
 		p[0] = (p[0] as Vector2) + v * delta
 		i += 1
+	var si := 0
+	while si < _stars.size():
+		_stars[si][1] -= delta
+		if _stars[si][1] <= 0.0:
+			_stars.remove_at(si)
+			continue
+		si += 1
 	var j := 0
 	while j < _debris.size():
 		var d: Dictionary = _debris[j]
@@ -122,6 +135,14 @@ func _physics_process(delta: float) -> void:
 
 
 func _draw() -> void:
+	for st in _stars:
+		var t: float = st[1] / 0.14
+		var sz: float = st[2] * (0.6 + 0.6 * (1.0 - t))
+		var c: Color = st[3]
+		var pos: Vector2 = st[0]
+		draw_rect(Rect2(pos.x - sz, pos.y - 1, sz * 2, 3), c)
+		draw_rect(Rect2(pos.x - 1, pos.y - sz, 3, sz * 2), c)
+		draw_rect(Rect2(pos.x - sz * 0.45, pos.y - sz * 0.45, sz * 0.9, sz * 0.9), Color(c.r, c.g, c.b, 0.35 * t))
 	for p in _p:
 		var c: Color = p[2]
 		if p[3] < p[4] * 0.3:

@@ -11,12 +11,12 @@ enum DamageMode { HP, PERCENT, STUN }
 const LAYER_WORLD := 1
 const LAYER_KNIGHT := 2
 const LAYER_ONEWAY := 4
-const HURT := Rect2(-5, -21, 10, 21)
+const HURT := Rect2(-7, -30, 14, 30)
 const BOXES := {
-	"side": Rect2(3, -23, 22, 17),
-	"up": Rect2(-11, -42, 22, 22),
-	"down": Rect2(-7, -6, 14, 14),
-	"bash": Rect2(3, -21, 13, 19),
+	"side": Rect2(4, -31, 30, 23),
+	"up": Rect2(-15, -60, 30, 32),
+	"down": Rect2(-10, -8, 20, 20),
+	"bash": Rect2(4, -29, 19, 27),
 }
 
 var info: PlayerInfo
@@ -55,6 +55,7 @@ var _blink: float = 0.0
 var last_hit_by: int = -1
 var last_hit_time: float = -99.0
 var _bar: Node2D
+var _slash: Node2D
 
 
 func setup(p: PlayerInfo, c: KnightController, st: KnightStats, mode: int) -> void:
@@ -67,9 +68,9 @@ func setup(p: PlayerInfo, c: KnightController, st: KnightStats, mode: int) -> vo
 	floor_snap_length = 4.0
 	var shape := CollisionShape2D.new()
 	var r := RectangleShape2D.new()
-	r.size = Vector2(10, 20)
+	r.size = Vector2(12, 26)
 	shape.shape = r
-	shape.position = Vector2(0, -10)
+	shape.position = Vector2(0, -13)
 	add_child(shape)
 	visual = KnightVisual.new()
 	add_child(visual)
@@ -77,6 +78,10 @@ func setup(p: PlayerInfo, c: KnightController, st: KnightStats, mode: int) -> vo
 	_bar = Node2D.new()
 	_bar.draw.connect(_draw_bar)
 	add_child(_bar)
+	_slash = Node2D.new()
+	_slash.z_index = 2
+	_slash.draw.connect(_draw_slash)
+	add_child(_slash)
 
 
 func is_alive() -> bool:
@@ -214,7 +219,7 @@ func step(delta: float) -> void:
 	if now_floor and not _was_floor:
 		arena.fx.dust(global_position, 5)
 		Sound.play("land", -10.0)
-		visual.rig.scale = Vector2(facing * 1.0, 1.0)
+		visual.land_squash()
 	_was_floor = now_floor
 	_update_visual(delta)
 
@@ -352,7 +357,7 @@ func knock_out(launch: Vector2) -> void:
 	_ko_t = 0.0
 	velocity = launch
 	collision_mask = 0
-	visual.pop_helmet(arena.fx, Vector2(launch.x * 0.5, -260))
+	visual.pop_helmet(arena.fx, Vector2(launch.x * 0.5, -300))
 	knocked_out.emit(self)
 
 
@@ -396,7 +401,7 @@ func _update_visual(delta: float) -> void:
 		visual.rig.rotation = 0.0
 	# sword & shield poses per state
 	var sword := 35.0
-	var shield := Vector2(1, -8)
+	var shield := KnightVisual.SHIELD_REST
 	if state == S.ATTACK:
 		var w := _timing.x
 		var a := _timing.y
@@ -409,10 +414,10 @@ func _update_visual(delta: float) -> void:
 				sword = 180.0
 			"bash":
 				sword = 70.0
-				shield = Vector2(3, -10) if attack_t < w else Vector2(9, -10)
+				shield = Vector2(4, -13) if attack_t < w else Vector2(12, -13)
 	elif state == S.BLOCK:
 		sword = 80.0
-		shield = Vector2(6, -10)
+		shield = Vector2(8, -14)
 	elif state == S.HITSTUN:
 		sword = 150.0
 	visual.sword_angle = sword
@@ -426,9 +431,38 @@ func _update_visual(delta: float) -> void:
 	else:
 		visual.visible = true
 	_bar.queue_redraw()
+	_slash.queue_redraw()
+
+
+## Bright swoosh during the active frames so every attack reads clearly.
+func _draw_slash() -> void:
+	if state != S.ATTACK or attack_kind == "" or attack_t < _timing.x or attack_t > _timing.x + _timing.y + 0.04:
+		return
+	var col := Color(1, 1, 1, 0.9)
+	var tint := info.ui_color()
+	var f := float(facing)
+	match attack_kind:
+		"side":
+			for i in 14:
+				var a := deg_to_rad(-70.0 + i * 10.0)
+				var p := Vector2(6 * f, -18) + Vector2(cos(a) * f, sin(a)) * 22.0
+				_slash.draw_rect(Rect2(p.floor(), Vector2(2, 2)), col if i % 3 != 0 else tint)
+				_slash.draw_rect(Rect2((p * 0.86 + Vector2(6 * f, -18) * 0.14).floor(), Vector2(1, 1)), tint)
+		"up":
+			for i in 14:
+				var a := deg_to_rad(-160.0 + i * 10.0)
+				var p := Vector2(0, -26) + Vector2(cos(a), sin(a)) * 22.0
+				_slash.draw_rect(Rect2(p.floor(), Vector2(2, 2)), col if i % 3 != 0 else tint)
+		"down":
+			for i in 6:
+				_slash.draw_rect(Rect2(Vector2(-1, -30 + i * 6), Vector2(2, 4)), col)
+				_slash.draw_rect(Rect2(Vector2(-5 + (i % 2) * 9, -26 + i * 5), Vector2(1, 3)), tint)
+		"bash":
+			for i in 4:
+				_slash.draw_rect(Rect2(Vector2((-14 - i * 5) * f, -24 + i * 6), Vector2(8 * f, 1)).abs(), col)
 
 
 func _draw_bar() -> void:
 	if stamina < 0.99 and is_alive():
-		_bar.draw_rect(Rect2(-7, 3, 14, 2), Color(0.1, 0.06, 0.14))
-		_bar.draw_rect(Rect2(-7, 3, roundf(14.0 * maxf(stamina, 0.0)), 2), Color(0.4, 0.7, 1.0) if stamina > 0.2 else Color(1, 0.4, 0.3))
+		_bar.draw_rect(Rect2(-9, 3, 18, 3), Color(0.1, 0.06, 0.14))
+		_bar.draw_rect(Rect2(-8, 4, roundf(16.0 * maxf(stamina, 0.0)), 1), Color(0.4, 0.7, 1.0) if stamina > 0.2 else Color(1, 0.4, 0.3))

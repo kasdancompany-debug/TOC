@@ -37,19 +37,34 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var hat_cols := [Color(0.1, 0.08, 0.14), Color(0.8, 0.15, 0.2), Color(0.95, 0.75, 0.2)]
+	var k := Color(0.1, 0.06, 0.12)
+	var hat_cols := [Color(0.1, 0.08, 0.14), Color(0.75, 0.14, 0.2), Color(0.95, 0.75, 0.2), Color(0.35, 0.22, 0.14)]
 	for p in people:
-		var jump := 0.0
 		var speed := 3.0 + excitement * 9.0
 		var s := sin(_t * speed + p[4])
+		var jump := 0.0
 		if excitement > 0.35:
-			jump = maxf(0.0, s) * excitement * 3.0
+			jump = roundf(maxf(0.0, s) * excitement * 3.0)
 		var x := floorf(p[0])
 		var y := floorf(p[1] - jump)
-		draw_rect(Rect2(x, y + 4, 4, 5), p[2])
-		draw_rect(Rect2(x + 1, y + 1, 3, 3), p[3])
-		if p[5] < 3:
-			draw_rect(Rect2(x, y, 4, 1), hat_cols[p[5]])
-		if excitement > 0.6 and s > 0.2:
-			draw_rect(Rect2(x - 1, y + 1, 1, 3), p[3])
-			draw_rect(Rect2(x + 4, y + 1, 1, 3), p[3])
+		var body: Color = p[2]
+		var skin: Color = p[3]
+		# outline, tunic with a shaded side, head
+		draw_rect(Rect2(x - 1, y + 4, 7, 8), k)
+		draw_rect(Rect2(x, y + 5, 5, 6), body)
+		draw_rect(Rect2(x + 3, y + 5, 2, 6), body.darkened(0.25))
+		draw_rect(Rect2(x, y, 5, 5), k)
+		draw_rect(Rect2(x + 1, y + 1, 3, 4), skin)
+		var hat: int = p[5]
+		if hat < 4:
+			draw_rect(Rect2(x, y, 5, 2), hat_cols[hat])
+		var cheering := excitement > 0.55 and s > -0.2
+		if cheering:
+			draw_rect(Rect2(x - 1, y + 1, 1, 4), skin)
+			draw_rect(Rect2(x + 5, y + 1, 1, 4), skin)
+			if hat == 5:
+				# waving a pennant
+				draw_rect(Rect2(x + 5, y - 5, 1, 6), Color(0.4, 0.26, 0.14))
+				draw_rect(Rect2(x + 6, y - 5, 4, 3), body.lightened(0.2))
+		else:
+			draw_rect(Rect2(x - 1, y + 6, 1, 3), skin.darkened(0.1))

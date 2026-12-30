@@ -134,7 +134,7 @@ func _process(delta: float) -> void:
 	for i in _crowns.size():
 		var crown: Sprite2D = _crowns[i]
 		var kv: KnightVisual = _champ_kv[i]
-		var target_y := kv.position.y - 52
+		var target_y := kv.position.y - 72
 		if _t < 1.6:
 			crown.position.y = lerpf(-40.0, target_y, smoothstep(0.0, 1.6, _t))
 			crown.rotation = sin(_t * 6.0) * 0.15 * (1.6 - _t)

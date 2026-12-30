@@ -36,14 +36,14 @@ func _ready() -> void:
 		diff.size = Vector2(150, 18)
 		panel.add_child(diff)
 		var desc := UiTheme.label(tier["desc"], 8, Color(0.9, 0.9, 0.95))
-		desc.position = Vector2(10, 36)
+		desc.position = Vector2(10, 38)
 		desc.size = Vector2(380, 10)
 		panel.add_child(desc)
 		var names: Array = []
 		for r in tier["rivals"]:
 			names.append(CpuRoster.get_knight(r)["name"])
 		var riv := UiTheme.label("RIVALS: " + ", ".join(names), 8, Color(1, 0.8, 0.6))
-		riv.position = Vector2(10, 50)
+		riv.position = Vector2(10, 52)
 		riv.size = Vector2(540, 10)
 		panel.add_child(riv)
 		var status := "NOT YET ATTEMPTED"
@@ -52,7 +52,7 @@ func _ready() -> void:
 		elif int(rec["best_place"]) > 0:
 			status = "BEST FINISH: %s  (%d PTS)" % [Scoring.ordinal(int(rec["best_place"]) - 1), rec["best_points"]]
 		var st := UiTheme.label(status, 8, UiTheme.GOLD if rec["cleared"] else Color(0.8, 0.8, 0.8))
-		st.position = Vector2(10, 66)
+		st.position = Vector2(10, 68)
 		st.size = Vector2(440, 10)
 		panel.add_child(st)
 		if rec["cleared"]:

@@ -3,16 +3,16 @@ extends Resource
 ## Tunable movement and combat values shared by every platform knight (human or CPU).
 
 @export_group("Movement")
-@export var run_speed: float = 128.0
-@export var ground_accel: float = 1400.0
-@export var ground_friction: float = 1700.0
-@export var air_accel: float = 900.0
-@export var gravity: float = 980.0
+@export var run_speed: float = 150.0
+@export var ground_accel: float = 1700.0
+@export var ground_friction: float = 2000.0
+@export var air_accel: float = 1100.0
+@export var gravity: float = 1060.0
 @export var fall_multiplier: float = 1.35
 @export var low_jump_multiplier: float = 2.4
-@export var max_fall: float = 430.0
-@export var jump_velocity: float = -335.0
-@export var air_jump_velocity: float = -290.0
+@export var max_fall: float = 520.0
+@export var jump_velocity: float = -415.0
+@export var air_jump_velocity: float = -350.0
 @export var air_jumps: int = 1
 @export var coyote_time: float = 0.1
 @export var jump_buffer: float = 0.12
@@ -33,9 +33,9 @@ extends Resource
 @export_group("Hits")
 @export var hitstun: float = 0.3
 @export var invuln_hp: float = 0.7
-@export var side_knockback: Vector2 = Vector2(230, -170)
-@export var up_knockback: Vector2 = Vector2(70, -340)
-@export var down_knockback: Vector2 = Vector2(90, -230)
-@export var bash_knockback: Vector2 = Vector2(330, -190)
+@export var side_knockback: Vector2 = Vector2(280, -210)
+@export var up_knockback: Vector2 = Vector2(80, -410)
+@export var down_knockback: Vector2 = Vector2(110, -280)
+@export var bash_knockback: Vector2 = Vector2(400, -230)
 @export var percent_per_hit: float = 13.0
 @export var percent_per_bash: float = 9.0

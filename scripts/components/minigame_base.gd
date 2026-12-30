@@ -305,8 +305,25 @@ func _notification(what: int) -> void:
 			pause_menu.open()
 
 
-func add_background(tex_name: String) -> Sprite2D:
+func add_background(tex_name: String, clouds: String = "") -> Sprite2D:
 	var bg := Art.sprite(tex_name, 1, false)
 	bg.z_index = -100
 	world.add_child(bg)
+	if clouds != "":
+		add_clouds(world, clouds)
 	return bg
+
+
+## Slowly drifting, wrapping cloud layer (lightweight parallax).
+static func add_clouds(parent: Node, tex_name: String, speed: float = 4.0) -> void:
+	for i in 2:
+		var c := Art.sprite(tex_name, 1, false)
+		c.z_index = -99
+		c.position = Vector2(i * 640, 0)
+		c.set_meta("speed", speed)
+		parent.add_child(c)
+	var mover := Node.new()
+	mover.set_script(load("res://scripts/components/cloud_drift.gd"))
+	mover.set_meta("speed", speed)
+	mover.set_meta("tex", tex_name)
+	parent.add_child(mover)

@@ -100,7 +100,7 @@ func _spawn_riders() -> void:
 	for i in 2:
 		var r := JoustRider.new()
 		r.setup(a if i == 0 else b)
-		r.position = Vector2(-40 if i == 0 else 680, 346)
+		r.position = Vector2(-50 if i == 0 else 690, 352)
 		r.set_facing(1 if i == 0 else -1)
 		r.reset_for_pass()
 		add_child(r)
@@ -126,12 +126,12 @@ func _process(delta: float) -> void:
 		if absf(_riders[0].position.x - _riders[1].position.x) < 160 and not _clashed:
 			r.target_lance_angle = 0.0
 		r.animate(delta)
-	if not _clashed and absf(_riders[0].position.x - _riders[1].position.x) < 44:
+	if not _clashed and absf(_riders[0].position.x - _riders[1].position.x) < 60:
 		_clashed = true
 		var loser: JoustRider = _riders[randi() % 2]
 		var winner: JoustRider = _riders[0] if loser == _riders[1] else _riders[1]
 		winner.break_lance()
-		var mid: Vector2 = (_riders[0].position + _riders[1].position) * 0.5 + Vector2(0, -34)
+		var mid: Vector2 = (_riders[0].position + _riders[1].position) * 0.5 + Vector2(0, -44)
 		for k in 6:
 			_fx.debris("splinter", mid, Vector2(randf_range(-80, 80), randf_range(-180, -60)), randf_range(-15, 15), 1.5)
 		loser.knight.pop_helmet(_fx, Vector2(-loser.facing * 70, -200))

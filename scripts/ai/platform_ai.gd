@@ -71,7 +71,7 @@ func _decide(k: Knight) -> void:
 		_target = _nearest_enemy(k)
 	# defensive reaction: an enemy close by and facing us -> maybe raise the shield
 	var threat := _nearest_enemy(k)
-	if threat and threat.global_position.distance_to(k.global_position) < 38.0 and signi(k.global_position.x - threat.global_position.x) == threat.facing:
+	if threat and threat.global_position.distance_to(k.global_position) < 50.0 and signi(k.global_position.x - threat.global_position.x) == threat.facing:
 		var chance := prof.block_chance * (1.6 if threat.state == Knight.S.ATTACK else 0.6)
 		if rng.randf() < chance and k.stamina > 0.4:
 			_hold_block = rng.randf_range(0.2, 0.45)
@@ -126,8 +126,8 @@ func _steer(k: Knight, delta: float) -> void:
 	if _confused > 0.0:
 		_confused -= delta
 		dir = _wander_dir
-	var close_x := absf(dx) < 18.0
-	if _intent == "chase" and _target and close_x and absf(dy) < 20.0:
+	var close_x := absf(dx) < 24.0
+	if _intent == "chase" and _target and close_x and absf(dy) < 26.0:
 		dir = 0.0
 		# face the target before swinging
 		if signi(_target.global_position.x - pos.x) != k.facing:
@@ -137,10 +137,10 @@ func _steer(k: Knight, delta: float) -> void:
 
 	# don't walk off ledges into pits (careful knights more so)
 	if move.x != 0.0 and k.is_on_floor():
-		var ahead := pos + Vector2(move.x * 16.0, -4.0)
+		var ahead := pos + Vector2(move.x * 20.0, -4.0)
 		var g: float = arena.ground_below(ahead, 260.0)
 		if g == INF and rng.randf() < prof.hazard_care:
-			var across: float = arena.ground_below(pos + Vector2(move.x * 70.0, -60.0), 300.0)
+			var across: float = arena.ground_below(pos + Vector2(move.x * 90.0, -70.0), 300.0)
 			if across != INF and across < pos.y + 30.0:
 				_hold_jump = 0.22  # leap across the gap
 				jump_pressed = true
@@ -152,10 +152,10 @@ func _steer(k: Knight, delta: float) -> void:
 
 	# climbing / dropping
 	if k.is_on_floor():
-		if dy < -28.0 and absf(dx) < 110.0 and rng.randf() < 0.25:
+		if dy < -36.0 and absf(dx) < 130.0 and rng.randf() < 0.25:
 			jump_pressed = true
 			_hold_jump = 0.3
-		elif dy > 30.0 and absf(dx) < 60.0 and rng.randf() < 0.2:
+		elif dy > 40.0 and absf(dx) < 70.0 and rng.randf() < 0.2:
 			move.y = 1.0
 			jump_pressed = true
 		if k.is_on_wall() and move.x != 0.0:
@@ -172,7 +172,7 @@ func _steer(k: Knight, delta: float) -> void:
 			if rng.randf() < 0.3 + prof.hazard_care * 0.5:
 				jump_pressed = true
 				_hold_jump = 0.3
-		elif dy < -20.0 and k.velocity.y > -40.0 and rng.randf() < 0.08:
+		elif dy < -28.0 and k.velocity.y > -40.0 and rng.randf() < 0.08:
 			jump_pressed = true
 			_hold_jump = 0.25
 	# stuck detection: hop
@@ -201,9 +201,9 @@ func _steer(k: Knight, delta: float) -> void:
 	if foe == null or k.state != Knight.S.NORMAL:
 		return
 	var fd := foe.global_position - pos
-	var in_reach := absf(fd.x) < 24.0 and absf(fd.y) < 16.0
-	var above := absf(fd.x) < 14.0 and fd.y < -14.0 and fd.y > -44.0
-	var below_me := absf(fd.x) < 12.0 and fd.y > 8.0 and not k.is_on_floor()
+	var in_reach := absf(fd.x) < 32.0 and absf(fd.y) < 22.0
+	var above := absf(fd.x) < 18.0 and fd.y < -20.0 and fd.y > -58.0
+	var below_me := absf(fd.x) < 16.0 and fd.y > 10.0 and not k.is_on_floor()
 	if in_reach or above or below_me:
 		if _attack_delay < 0.0:
 			_attack_delay = prof.reaction_time * rng.randf_range(0.3, 1.0) * lerpf(1.4, 0.6, prof.aggression)

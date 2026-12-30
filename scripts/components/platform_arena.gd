@@ -157,7 +157,8 @@ func _lose_life(k: Knight, how: String) -> void:
 		fx.text(k.global_position + Vector2(0, -36), Announcer.line("fall" if how == "fall" else "ko"), Color.WHITE)
 	else:
 		_elim_frame.append(k.info.slot)
-		hud.announce("%s IS OUT!" % k.info.display_name(), k.info.ui_color(), Announcer.line("ko"), 0.9, 16)
+		hud.ribbon("%s IS OUT!" % k.info.full_name(), Announcer.line("ko"), k.info.ui_color())
+		Sound.play("aww", -4.0)
 		var kn := k
 		get_tree().create_timer(1.4, false).timeout.connect(func():
 			if is_instance_valid(kn):
@@ -177,8 +178,8 @@ func refresh_hud() -> void:
 			Knight.DamageMode.HP:
 				hud.set_hearts(kn.info.slot, maxi(kn.hp, 0) if kn.is_alive() else 0, kn.max_hp, maxi(kn.lives, 0))
 			Knight.DamageMode.PERCENT:
-				hud.set_value(kn.info.slot, "OUT" if out else "%d%%   LIVES %d" % [int(kn.percent), maxi(kn.lives, 0)],
-					Color(1, 1 - minf(kn.percent / 150.0, 0.8), 1 - minf(kn.percent / 110.0, 0.9)))
+				hud.set_value(kn.info.slot, "OUT" if out else "%d%%" % int(kn.percent),
+					Color(1, 1 - minf(kn.percent / 150.0, 0.8), 1 - minf(kn.percent / 110.0, 0.9)), "" if out else "LIVES %d" % maxi(kn.lives, 0))
 
 
 ## Ground probe used by AI and hazard logic.

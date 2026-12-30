@@ -26,7 +26,7 @@ func build() -> void:
 	title_text = "KING'S ARCHERY"
 	start_line = "LOOSE!"
 	round_time = 45.0
-	add_background("bg_courtyard")
+	add_background("bg_courtyard", "clouds_day")
 	crowd = Crowd.new()
 	crowd.z_index = -60
 	crowd.setup([Rect2(0, 196, 640, 18)], 1.0, 31)
@@ -63,7 +63,7 @@ func build() -> void:
 		bow.z_index = 11
 		world.add_child(bow)
 		var start_angle := -60.0 if spots[i] < 320 else -120.0
-		archers[p.slot] = {"kv": kv, "bow": bow, "angle": start_angle, "cd": 0.0, "pos": Vector2(spots[i], ARCHER_Y - 12)}
+		archers[p.slot] = {"kv": kv, "bow": bow, "angle": start_angle, "cd": 0.0, "pos": Vector2(spots[i], ARCHER_Y - 16)}
 		scores[p.slot] = 0
 		i += 1
 	guide = Node2D.new()
@@ -120,7 +120,7 @@ func tick(delta: float) -> void:
 		var ang := deg_to_rad(float(a["angle"]))
 		kv.set_facing(1 if cos(ang) >= 0.0 else -1)
 		var bow: Sprite2D = a["bow"]
-		bow.position = (a["pos"] as Vector2) + Vector2.from_angle(ang) * 7.0
+		bow.position = (a["pos"] as Vector2) + Vector2.from_angle(ang) * 9.0
 		bow.rotation = ang
 		bow.flip_v = false
 		kv.sword_angle = 120.0
@@ -134,7 +134,7 @@ func tick(delta: float) -> void:
 	_update_targets(delta)
 	guide.queue_redraw()
 	for slot in scores:
-		hud.set_value(slot, "SCORE %d" % int(scores[slot]), UiTheme.GOLD if sudden and sudden_slots.has(slot) else Color.WHITE)
+		hud.set_value(slot, str(int(scores[slot])), UiTheme.GOLD if sudden and sudden_slots.has(slot) else Color.WHITE, "PTS")
 	if state == "play":
 		_spawn_t -= delta
 		_gold_t -= delta
@@ -194,6 +194,7 @@ func _update_arrows(delta: float) -> void:
 		ar["life"] = float(ar["life"]) - delta
 		var n: Sprite2D = ar["node"]
 		n.position = p.round()
+		fx.burst(p, 1, [Game.player(int(ar["slot"])).ui_color()], 0, 0, 0.0, 0.18, 1)
 		n.rotation = v.angle()
 		var hit := false
 		for t in targets:
@@ -218,10 +219,10 @@ func _hit_target(t: Dictionary, ar: Dictionary, dist: float) -> void:
 	var col := p.ui_color()
 	match t["kind"]:
 		"standard":
-			pts = 2 if dist < 3.5 else 1
+			pts = 2 if dist < 4.5 else 1
 			label = "BULLSEYE! +2" if pts == 2 else "+1"
 		"moving":
-			pts = 3 if dist < 3.5 else 2
+			pts = 3 if dist < 4.5 else 2
 			label = "BULLSEYE! +3" if pts == 3 else "+2"
 		"gold":
 			pts = 5
@@ -258,7 +259,7 @@ func _hit_target(t: Dictionary, ar: Dictionary, dist: float) -> void:
 
 func _spawn_target(kind: String) -> void:
 	var tex := "target"
-	var r := 8.0
+	var r := 11.0
 	var pos := Vector2(randf_range(FIELD.position.x + 20, FIELD.end.x - 20), randf_range(FIELD.position.y + 20, FIELD.end.y - 10))
 	var vel := Vector2.ZERO
 	var life := randf_range(5.0, 7.5)
@@ -270,12 +271,12 @@ func _spawn_target(kind: String) -> void:
 			life = 14.0
 		"gold":
 			tex = "target_gold"
-			r = 6.5
+			r = 8.5
 			vel = Vector2(randf_range(-110, 110), randf_range(-60, 60))
 			life = 4.0 if not sudden else 6.0
 		"penalty":
 			tex = "target_king"
-			r = 10.0
+			r = 12.0
 			vel = Vector2(randf_range(-30, 30), 0)
 			life = 7.0
 	# keep targets from overlapping

@@ -54,12 +54,22 @@ class TiledRect extends Node2D:
 		texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 
 	func _draw() -> void:
+		var k := Color(0.1, 0.06, 0.12)
 		if wood:
-			draw_texture_rect(tex, Rect2(rect.position, Vector2(rect.size.x, 8)), true)
-			draw_rect(Rect2(rect.position + Vector2(0, 8), Vector2(rect.size.x, 1)), Color(0, 0, 0, 0.25))
+			# decorative brackets beneath the planks (no collision)
+			var br := Art.tex("bracket")
+			draw_texture(br, rect.position + Vector2(2, 7))
+			draw_set_transform(Vector2(rect.end.x - 2, rect.position.y + 7), 0, Vector2(-1, 1))
+			draw_texture(br, Vector2.ZERO)
+			draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+			draw_rect(Rect2(rect.position - Vector2(1, 1), Vector2(rect.size.x + 2, 9)), k)
+			draw_texture_rect(tex, Rect2(rect.position, Vector2(rect.size.x, 7)), true)
+			draw_rect(Rect2(rect.position + Vector2(0, 8), Vector2(rect.size.x, 2)), Color(0, 0, 0, 0.25))
 			return
+		# solid gameplay stone: dark outline, tiled body, bright top lip, drop shadow
+		draw_rect(Rect2(rect.position + Vector2(2, 3), rect.size), Color(0, 0, 0, 0.3))
+		draw_rect(rect.grow(1), k)
 		draw_texture_rect(tex, rect, true)
 		if top:
 			draw_texture_rect(top, Rect2(rect.position, Vector2(rect.size.x, minf(16.0, rect.size.y))), true)
-		draw_rect(Rect2(rect.position, Vector2(rect.size.x, 1)), Color(1, 1, 1, 0.15))
-		draw_rect(Rect2(rect.position.x, rect.end.y - 1, rect.size.x, 1), Color(0, 0, 0, 0.3))
+		draw_rect(Rect2(rect.position.x, rect.end.y - 2, rect.size.x, 2), Color(0, 0, 0, 0.25))

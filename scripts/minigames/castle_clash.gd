@@ -29,25 +29,29 @@ func build_arena() -> void:
 	for i in 6:
 		var x := 80.0 + i * SEG_W
 		var b := ArenaBuilder.solid(world, Rect2(x, BRIDGE_Y, SEG_W, 24), "tile_stone", "tile_stone_top")
+		var sup := Art.sprite("bridge_arch", 1, false)
+		sup.position = Vector2(0, 24)
+		sup.z_index = -1
+		b.add_child(sup)
 		segments.append({"body": b, "x": x, "alive": true, "shake": -1.0})
 	# battlement towers at the ends of the bridge (decor) and floating platforms
-	ArenaBuilder.oneway(world, Rect2(140, 188, 90, 8))
-	ArenaBuilder.oneway(world, Rect2(410, 188, 90, 8))
-	ArenaBuilder.oneway(world, Rect2(275, 132, 90, 8))
+	ArenaBuilder.oneway(world, Rect2(128, 188, 96, 8))
+	ArenaBuilder.oneway(world, Rect2(416, 188, 96, 8))
+	ArenaBuilder.oneway(world, Rect2(272, 126, 96, 8))
 	for x in [96.0, 544.0]:
 		var bn := Banner.new()
 		bn.position = Vector2(x, 274)
 		bn.w = 14
 		bn.h = 26
 		world.add_child(bn)
-	spawn_points = [Vector2(150, 240), Vector2(490, 240), Vector2(260, 240), Vector2(380, 240)]
+	spawn_points = [Vector2(150, 246), Vector2(490, 246), Vector2(260, 246), Vector2(380, 246)]
 	kill_y = 400.0
 
 
 func setup_decor() -> void:
 	fx.floor_y = 400.0
-	crows.add_perch(Vector2(40, 132), false)
-	crows.add_perch(Vector2(600, 132), true)
+	crows.add_perch(Vector2(27, 96), false)
+	crows.add_perch(Vector2(613, 96), true)
 
 
 func respawn_point(_k: Knight) -> Vector2:

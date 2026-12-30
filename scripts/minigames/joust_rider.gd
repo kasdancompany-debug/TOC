@@ -32,7 +32,7 @@ func setup(p: PlayerInfo) -> void:
 	legs.draw.connect(_draw_legs)
 	body.add_child(legs)
 	horse = Art.sprite("horse", 1, false)
-	horse.offset = Vector2(-28, -42)
+	horse.offset = Vector2(-36, -52)
 	body.add_child(horse)
 	horse_cloth = Art.sprite("horse_cloth", 1, false)
 	horse_cloth.offset = horse.offset
@@ -42,12 +42,12 @@ func setup(p: PlayerInfo) -> void:
 	body.add_child(knight)
 	knight.setup(p, false)
 	knight.set_mounted(true)
-	knight.position = Vector2(-4, -26)
+	knight.position = Vector2(-4, -28)
 	lance_pivot = Node2D.new()
-	lance_pivot.position = Vector2(0, -35)
+	lance_pivot.position = Vector2(2, -40)
 	body.add_child(lance_pivot)
 	lance = Art.sprite("lance", 1, false)
-	lance.offset = Vector2(-9, -3)
+	lance.offset = Vector2(-12, -3)
 	lance_pivot.add_child(lance)
 	lance_band = Art.sprite("lance_band", 1, false)
 	lance_band.offset = lance.offset
@@ -70,18 +70,18 @@ func reset_for_pass() -> void:
 	target_lance_angle = LANCE_RAISED
 	lance_angle = LANCE_RAISED
 	shield_up = false
-	knight.shield_pos = Vector2(1, -8)
+	knight.shield_pos = KnightVisual.SHIELD_REST
 
 
 func break_lance() -> void:
 	lance_broken = true
 	lance.region_enabled = true
-	lance.region_rect = Rect2(0, 0, 16, 7)
+	lance.region_rect = Rect2(0, 0, 22, 7)
 	lance_band.visible = false
 
 
 func lance_tip_global() -> Vector2:
-	return lance_pivot.to_global(Vector2(36, 0))
+	return lance_pivot.to_global(Vector2(52, 0))
 
 
 func animate(delta: float) -> void:
@@ -92,11 +92,11 @@ func animate(delta: float) -> void:
 	horse.position.y = roundf(bounce)
 	horse_cloth.position.y = horse.position.y
 	if has_knight:
-		knight.position.y = -26 + roundf(bounce * 1.3)
-	lance_pivot.position.y = -35 + roundf(bounce * 1.3)
+		knight.position.y = -28 + roundf(bounce * 1.3)
+	lance_pivot.position.y = -40 + roundf(bounce * 1.3)
 	lance_angle = move_toward(lance_angle, target_lance_angle, delta * 520.0)
 	lance_pivot.rotation_degrees = lance_angle
-	knight.shield_pos = knight.shield_pos.lerp(Vector2(7, -12) if shield_up else Vector2(1, -8), minf(1.0, delta * 30.0))
+	knight.shield_pos = knight.shield_pos.lerp(Vector2(9, -15) if shield_up else KnightVisual.SHIELD_REST, minf(1.0, delta * 30.0))
 	knight.animate(delta, Vector2.ZERO, true)
 	legs.queue_redraw()
 
@@ -104,15 +104,15 @@ func animate(delta: float) -> void:
 func _draw_legs() -> void:
 	var dark := Color(0.29, 0.16, 0.1)
 	var hoof := Color(0.1, 0.06, 0.12)
-	var offs := [Vector2(-14, 0), Vector2(-9, 0), Vector2(8, 0), Vector2(13, 0)]
+	var offs := [Vector2(-16, 0), Vector2(-9, 0), Vector2(14, 0), Vector2(21, 0)]
 	for i in 4:
 		var phase := gallop_t * 1.6 + (0.0 if i % 2 == 0 else PI) + (0.6 if i >= 2 else 0.0)
-		var swing := sin(phase) * (4.0 if speed > 5.0 else 0.0)
-		var lift := maxf(0.0, -cos(phase)) * (3.0 if speed > 5.0 else 0.0)
-		var top := Vector2(offs[i].x, -12)
+		var swing := sin(phase) * (6.0 if speed > 5.0 else 0.0)
+		var lift := maxf(0.0, -cos(phase)) * (4.0 if speed > 5.0 else 0.0)
+		var top := Vector2(offs[i].x, -16)
 		var foot := Vector2(offs[i].x + swing, -lift)
-		var steps := 10
+		var steps := 14
 		for s in steps:
 			var p := top.lerp(foot, float(s) / steps).floor()
-			legs.draw_rect(Rect2(p, Vector2(2, 1.5)), dark)
-		legs.draw_rect(Rect2(foot.floor() + Vector2(0, -1), Vector2(3, 2)), hoof)
+			legs.draw_rect(Rect2(p, Vector2(3, 1.5)), dark)
+		legs.draw_rect(Rect2(foot.floor() + Vector2(0, -2), Vector2(4, 3)), hoof)

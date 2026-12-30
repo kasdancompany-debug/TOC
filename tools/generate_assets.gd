@@ -26,173 +26,165 @@ var PAL := {
 const BAYER := [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 
 # ---------------------------------------------------------------- knight body
-# 16x14 frames: idle, run1, run2, jump, mounted. Feet at bottom centre.
+# 20x20 body frames: idle, run1, run2, jump, mounted. Feet at bottom centre (col 10).
+# Chars 1-4 are tinted with the player's colour; everything else stays as drawn.
 const TORSO := [
-	"......kkkk......",
-	".....kSLLSk.....",
-	"....kS1112Sk....",
-	"....kL1112Dk....",
-	"....kS1122Dk....",
-	"....kkGGGGkk....",
-	".....k1122k.....",
-	".....k1223k.....",
+	"........kkkk........",
+	".......kSLLSk.......",
+	".....kkkSSSSkkk.....",
+	"....kLWLk11kWLLk....",
+	"....kLLSk12kLLSDk...",
+	"....kSSDk12kSSDDk...",
+	".....kkk1122kkkk....",
+	"......kS11222Sk.....",
+	"......kS11222Sk.....",
+	"......kkGGYGGkk.....",
+	"......k1112223k.....",
+	"......k1122233k.....",
 ]
 const LEGS := {
 	"idle": [
-		".....kSSkSSk....",
-		".....kLSkLSk....",
-		".....kSDkSDk....",
-		".....kSDkSDk....",
-		".....kDDDkDDDk..",
-		".....kkkk.kkkk..",
+		"......kSSkkSSSk.....",
+		"......kLSk.kLSk.....",
+		"......kSSk.kSSk.....",
+		"......kSDk.kSDk.....",
+		"......kSDk.kSDk.....",
+		"......kDDk.kDDk.....",
+		".....kDDDDkkDDDDk...",
+		".....kkkkkkkkkkkk...",
 	],
 	"run1": [
-		".....kSSkSSk....",
-		"....kLSk.kLSk...",
-		"...kSDk...kSDk..",
-		"..kSDk.....kSDk.",
-		".kDDDk.....kDDDk",
-		".kkkk.......kkkk",
+		"......kSSkkSSSk.....",
+		".....kLSk...kLSk....",
+		"....kSSk.....kSSk...",
+		"...kSDk.......kSDk..",
+		"..kSDk.........kSDk.",
+		".kDDk...........kDDk",
+		"kDDDk..........kDDDk",
+		"kkkk............kkkk",
 	],
 	"run2": [
-		".....kSSkSSk....",
-		".....kLSkLSk....",
-		"......kSSDk.....",
-		"......kSDDk.....",
-		"......kDDDDk....",
-		"......kkkkkk....",
+		"......kSSkkSSSk.....",
+		"......kLSkkLSk......",
+		".......kSSSSk.......",
+		".......kSDDk........",
+		".......kSDDk........",
+		".......kDDDk........",
+		".......kDDDDDk......",
+		".......kkkkkkk......",
 	],
 	"jump": [
-		".....kSSkSSk....",
-		"....kLSk.kLSk...",
-		"....kSDk.kSDk...",
-		"...kDDDk.kDDDk..",
-		"...kkkk..kkkk...",
-		"................",
+		"......kSSkkSSSk.....",
+		".....kLSk..kLSk.....",
+		".....kSSk..kSSk.....",
+		"....kSDk..kSDk......",
+		"....kDDDk.kDDDk.....",
+		"....kkkk..kkkkk.....",
+		"....................",
+		"....................",
 	],
 	"mount": [
-		"....kSSSSSk.....",
-		"....kDDk........",
-		"................",
-		"................",
-		"................",
-		"................",
+		".....kSSSSSSk.......",
+		".....kSSk.kSk.......",
+		"....kDDk............",
+		"....kkk.............",
+		"....................",
+		"....................",
+		"....................",
+		"....................",
 	],
 }
 
-# 12x10 helmets: classic, great, winged, horned, royal, jester, + unlockables: crested, kettle
+const E20 := "...................."
+# capes (behind the body): idle, run, jump. 20x20, aligned with the body frames.
+const CAPES := [
+	[
+		E20, E20, "....kk..............", "...k22k.............",
+		"...k22k.............", "...k232k............", "...k232k............", "...k2332k...........",
+		"...k2332k...........", "...k23332k..........", "...k23332k..........", "...k23332k..........",
+		"...kk3332k..........", "....kkkkk...........", E20, E20, E20, E20, E20, E20,
+	],
+	[
+		E20, E20, ".....kk.............", "...kk22k............",
+		".kk2222k............", "k22233k.............", "k2333k..............", ".k333k..............",
+		"..kkk...............", E20, E20, E20, E20, E20, E20, E20, E20, E20, E20, E20,
+	],
+	[
+		"..kk................", ".k22k...............", ".k232kk.............", "..k2322k............",
+		"...k33k.............", "....kk..............", E20, E20, E20, E20, E20, E20, E20, E20,
+		E20, E20, E20, E20, E20, E20,
+	],
+]
+
+# 16x14 helmets: classic, great, winged, horned, royal, jester, crested, kettle hat
 const HELMETS := [
 	[
-		"....11......",
-		"...1211.....",
-		"...kkkkk....",
-		"..kLLWSSk...",
-		".kLWSSSSSk..",
-		".kSSSSeeek..",
-		".kSSSSSSDk..",
-		".kDSSSSSDk..",
-		"..kDDDDDk...",
-		"...kkkkk....",
+		".......11.......", "......1211......", ".....12211......", ".....kkkkkk.....",
+		"....kLWWLSSk....", "...kLWLSSSSSk...", "...kLLSSSSSSDk..", "...kSSSSeeeeek..",
+		"...kSSSSSSSSDk..", "...kSSSSkSkSDk..", "...kDSSSSSSSDk..", "....kDSSSSSDk...",
+		".....kDDDDDk....", "......kkkkk.....",
 	],
 	[
-		"............",
-		"..kkkkkkk...",
-		".kLWWSSSSk..",
-		".kSSSSSSSk..",
-		".kSSeeeeeek.",
-		".kSSSSSSSk..",
-		".kSSSSSeSk..",
-		".kD1111SDk..",
-		".kDDDDDDDk..",
-		"..kkkkkkk...",
+		"................", "....kkkkkkkk....", "...kLWWWLLSSk...", "...kLWLLSSSSk...",
+		"...kSSSSSSSSk...", "...k11111111k...", "...kSSSSSSSSk...", "...kSSeeeeeeek..",
+		"...kSSSSSSSSk...", "...kSSSSSkSkk...", "...kSSSSSSSSk...", "...kDSSSSSSDk...",
+		"...kDDDDDDDDk...", "....kkkkkkkk....",
 	],
 	[
-		"2...........",
-		"12.kkkkk....",
-		"112kLWSSk...",
-		".11kSSSSSk..",
-		"..kSSSSSeek.",
-		"..kSSSSSSSk.",
-		"..kDSSSSSDk.",
-		"...kDDDDDk..",
-		"....kkkkk...",
-		"............",
+		"1...............", "21..............", "221..kkkkk......", "1221kLWWLSk.....",
+		".122kLWSSSSk....", "..12kSSSSSSSk...", "...kSSSSSSSSDk..", "...kSSSSSeeeek..",
+		"...kSSSSSSSSDk..", "...kDSSSSSSSDk..", "....kDSSSSSDk...", ".....kDDDDDk....",
+		"......kkkkk.....", "................",
 	],
 	[
-		".W.......W..",
-		".LW.....WL..",
-		"..LWkkkWL...",
-		"...kLWSSk...",
-		"..kLSSSSSk..",
-		"..kSSSSeeek.",
-		"..kSSSSSSDk.",
-		"..kDSSSSSDk.",
-		"...kDDDDDk..",
-		"....kkkkk...",
+		"W..............W", "LW............WL", ".LW..kkkkkk..WL.", "..LkkLWWLSSkkL..",
+		"...kLWSSSSSSk...", "...kLSSSSSSSDk..", "...kSSSSeeeeek..", "...kSSSSSSSSDk..",
+		"...kSSGSSSSSDk..", "...kDSSSSSSSDk..", "....kDSSSSSDk...", ".....kDDDDDk....",
+		"......kkkkk.....", "................",
 	],
 	[
-		"...Y.Y.Y....",
-		"...GGGGG....",
-		"..kgGgGgk...",
-		"..kLLWSSk...",
-		".kLWSSSSSk..",
-		".kSSSSeeek..",
-		".kSSSSSSDk..",
-		".kDSSSSSDk..",
-		"..kDDDDDk...",
-		"...kkkkk....",
+		"...Y..Y..Y......", "...GY.GY.GY.....", "...GGGGGGGG.....", "...gGRGGUGGg....",
+		"...kLWWLSSSSk...", "...kLWSSSSSSDk..", "...kSSSSeeeeek..", "...kSSSSSSSSDk..",
+		"...kSS1SSSSSDk..", "...kDSSSSSSSDk..", "....kDSSSSSDk...", ".....kDDDDDk....",
+		"......kkkkk.....", "................",
 	],
 	[
-		".Y........Y.",
-		".k1......2k.",
-		"..k11..22k..",
-		"...k1122k...",
-		"..kSSSSSSk..",
-		".kSSSSeeeek.",
-		".kSSSSSSSk..",
-		".kDSSSSSDk..",
-		"..kDDDDDk...",
-		"...kkkkk....",
+		"Y............Y..", "k1..........2k..", ".k11......222k..", "..k111..2222k...",
+		"...k11112222k...", "...kSSSSSSSSk...", "...kSSSSeeeeek..", "...kSSSSSSSSDk..",
+		"...kSSSSSSSSDk..", "...kDSSSSSSSDk..", "....kDSSSSSDk...", ".....kDDDDDk....",
+		"......kkkkk.....", "................",
 	],
 	[
-		"..111111....",
-		".12222221...",
-		"...kkkkk....",
-		"..kLLWSSk...",
-		".kLWSSSSSk..",
-		".kSSSSeeek..",
-		".kSSSSSSDk..",
-		".kDSSSSSDk..",
-		"..kDDDDDk...",
-		"...kkkkk....",
+		"...1111111......", "..122222221.....", "....kkkkkk......", "...kLWWLSSk.....",
+		"..kLWLSSSSSk....", "..kLSSSSSSSDk...", "..kSSSSSeeeek...", "..kSSSSSSSSDk...",
+		"..kSSSSkSkSDk...", "..kDSSSSSSSDk...", "...kDSSSSSDk....", "....kDDDDDk.....",
+		".....kkkkk......", "................",
 	],
 	[
-		"............",
-		"....kkkk....",
-		"...kLWSSk...",
-		"kkkLWSSSSkkk",
-		"kLLSSSSSSSDk",
-		".kkpppPePkk.",
-		"...kppppk...",
-		"...kpPPPk...",
-		"....kkkk....",
-		"............",
+		"................", "......kkkk......", ".....kLWWSk.....", "....kLWSSSSk....",
+		"kkkkLSSSSSSSkkkk", "kLLLSSSSSSSSSDDk", ".kkkkkkkkkkkkkk.", "....kppppPPk....",
+		"....kpppekPk....", "....kppppppk....", "....kpPPPPpk....", ".....kppppk.....",
+		"......kkkk......", "................",
 	],
 ]
 
 const SHIELD := [
-	"kkkkkkkkk",
-	"kWL111LSk",
-	"kL11111Sk",
-	"kL11111Sk",
-	"kL11111Sk",
-	"kL11111Sk",
-	"kS11111Dk",
-	".kS111Dk.",
-	".kS111Dk.",
-	"..kS1Dk..",
-	"...kDk...",
-	"....k....",
+	".kkkkkkkkkk.",
+	"kWLLLLLLLLSk",
+	"kL11111111Dk",
+	"kL11111111Dk",
+	"kL11111111Dk",
+	"kL11111111Dk",
+	"kL11111111Dk",
+	"kL11111111Dk",
+	"kS11111112Dk",
+	".kS111111Dk.",
+	".kS111112Dk.",
+	"..kS1112Dk..",
+	"..kS1122Dk..",
+	"...kS12Dk...",
+	"....kSDk....",
+	".....kk.....",
 ]
 # 5x5 gold emblems drawn on the shield field: cross, chevron, star, crown, lion(paw), bend, tower, fleur
 const EMBLEMS := [
@@ -207,21 +199,28 @@ const EMBLEMS := [
 ]
 
 const SWORD := [
-	"..k..",
-	".kWk.",
-	".kWk.",
-	".kWk.",
-	".kLk.",
-	".kWk.",
-	".kWk.",
-	".kLk.",
-	".kWk.",
-	".kLk.",
-	"kGYGk",
-	".kbk.",
-	".kbk.",
-	".kGk.",
-	"..k..",
+	"...kk..",
+	"..kWLk.",
+	"..kWLk.",
+	"..kWLk.",
+	"..kWLk.",
+	"..kWLk.",
+	"..kWSk.",
+	"..kWLk.",
+	"..kWLk.",
+	"..kWLk.",
+	"..kWLk.",
+	"..kWSk.",
+	"..kWLk.",
+	"..kWLk.",
+	"kkkWLkk",
+	"kGYGGYk",
+	".kkbbk.",
+	"..kbbk.",
+	"..kbbk.",
+	"..kGGk.",
+	"..kYGk.",
+	"...kk..",
 ]
 
 const BOW := [
@@ -244,9 +243,9 @@ const BOW := [
 ]
 
 const ARROW := [
-	"11.........k..",
-	".1ooooooooSWk.",
-	"11.........k..",
+	"111..........kk..",
+	".11ooooooooooSWk.",
+	"111..........kk..",
 ]
 
 const CROWN := [
@@ -403,8 +402,8 @@ func _init() -> void:
 	gen_items()
 	gen_horse()
 	gen_targets()
-	gen_tiles()
-	gen_backgrounds()
+
+	# backgrounds and tiles: see tools/generate_backgrounds.gd
 	gen_icon()
 	print("Tournament of Crows: assets generated.")
 	quit()
@@ -506,20 +505,27 @@ func shade(c: Color, f: float) -> Color:
 # ---------------------------------------------------------------- knight
 func gen_knight() -> void:
 	var order := ["idle", "run1", "run2", "jump", "mount"]
-	var armor := new_img(16 * order.size(), 14)
-	var cloth := new_img(16 * order.size(), 14)
+	var armor := new_img(20 * order.size(), 20)
+	var cloth := new_img(20 * order.size(), 20)
 	for i in order.size():
 		var rows: Array = TORSO.duplicate()
 		rows.append_array(LEGS[order[i]])
-		paint(armor, rows, i * 16, 0, 0)
-		paint(cloth, rows, i * 16, 0, 1)
+		paint(armor, rows, i * 20, 0, 0)
+		paint(cloth, rows, i * 20, 0, 1)
 	save(armor, "knight_armor")
 	save(cloth, "knight_cloth")
-	var hm := new_img(12 * HELMETS.size(), 10)
-	var ha := new_img(12 * HELMETS.size(), 10)
+	var cape_l := new_img(20 * CAPES.size(), 20)
+	var cape_c := new_img(20 * CAPES.size(), 20)
+	for i in CAPES.size():
+		paint(cape_l, CAPES[i], i * 20, 0, 0)
+		paint(cape_c, CAPES[i], i * 20, 0, 1)
+	save(cape_l, "cape_line")
+	save(cape_c, "cape_cloth")
+	var hm := new_img(16 * HELMETS.size(), 14)
+	var ha := new_img(16 * HELMETS.size(), 14)
 	for i in HELMETS.size():
-		paint(hm, HELMETS[i], i * 12, 0, 0)
-		paint(ha, HELMETS[i], i * 12, 0, 1)
+		paint(hm, HELMETS[i], i * 16, 0, 0)
+		paint(ha, HELMETS[i], i * 16, 0, 1)
 	save(hm, "helmet_metal")
 	save(ha, "helmet_accent")
 	save(map_img(SHIELD, 0), "shield_metal")
@@ -549,14 +555,14 @@ func gen_items() -> void:
 	save(map_img(HEART_EMPTY), "heart_empty")
 	save(map_img(TORCH), "torch")
 	# lance: 46x5, grip at x=6, tip pointing right
-	var wood := new_img(46, 7)
-	var band := new_img(46, 7)
-	for x in range(2, 44):
-		var t := float(x - 2) / 42.0
+	var wood := new_img(66, 7)
+	var band := new_img(66, 7)
+	for x in range(2, 64):
+		var t := float(x - 2) / 62.0
 		var half := 2 if t < 0.55 else (1 if t < 0.92 else 0)
 		for y in range(3 - half, 4 + half):
 			var c: Color = PAL["O"] if y < 3 else PAL["o"]
-			if ((x / 4) % 2) == 0 and x > 12 and x < 40:
+			if ((x / 5) % 2) == 0 and x > 14 and x < 58:
 				band.set_pixel(x, y, PAL["1"] if y <= 3 else PAL["2"])
 			else:
 				wood.set_pixel(x, y, c)
@@ -586,86 +592,104 @@ func gen_items() -> void:
 
 # ---------------------------------------------------------------- horse
 func gen_horse() -> void:
-	var body := new_img(56, 34)
-	var cloth := new_img(56, 34)
+	# Drawn on a 1.4x grid so the larger knights still look properly mounted.
+	var k := 1.4
+	var W := 78
+	var H := 48
+	var body := new_img(W, H)
+	var cloth := new_img(W, H)
 	var hc: Color = PAL["H"]
-	# body
-	ellipse(body, 24, 19, 16, 8, hc)
-	# neck & head (facing right)
-	poly(body, PackedVector2Array([Vector2(33, 16), Vector2(40, 4), Vector2(46, 4), Vector2(42, 20)]), hc)
-	poly(body, PackedVector2Array([Vector2(40, 3), Vector2(52, 8), Vector2(53, 12), Vector2(49, 13), Vector2(41, 10)]), hc)
-	# ear
-	poly(body, PackedVector2Array([Vector2(41, 0), Vector2(43, 4), Vector2(40, 4)]), hc)
-	# mane
-	for i in 8:
-		rect(body, 38 - i / 3, 3 + i * 2, 3, 2, PAL["b"])
-	# tail
-	poly(body, PackedVector2Array([Vector2(8, 15), Vector2(2, 22), Vector2(3, 29), Vector2(7, 24), Vector2(10, 17)]), PAL["b"])
-	# shading
-	for y in body.get_height():
-		for x in body.get_width():
+	var P := func(pts: Array) -> PackedVector2Array:
+		var out := PackedVector2Array()
+		for q in pts:
+			out.append(q * k)
+		return out
+	ellipse(body, 24 * k, 19 * k, 16 * k, 8 * k, hc)
+	poly(body, P.call([Vector2(33, 16), Vector2(40, 4), Vector2(46, 4), Vector2(42, 20)]), hc)
+	poly(body, P.call([Vector2(40, 3), Vector2(52, 8), Vector2(53, 12), Vector2(49, 13), Vector2(41, 10)]), hc)
+	poly(body, P.call([Vector2(41, 0.5), Vector2(43, 4), Vector2(40, 4)]), hc)
+	for i in 10:
+		rect(body, int((38 - i / 3.0) * k), int((3 + i * 1.6) * k), 4, 3, PAL["b"])
+	poly(body, P.call([Vector2(8, 15), Vector2(2, 22), Vector2(3, 30), Vector2(7, 24), Vector2(10, 17)]), PAL["b"])
+	for y in H:
+		for x in W:
 			var c := body.get_pixel(x, y)
 			if c.a > 0 and c.is_equal_approx(hc):
-				if y > 22:
+				if y > int(22 * k):
 					body.set_pixel(x, y, PAL["h"])
-				elif y < 14 and x < 40:
+				elif y < int(14 * k) and x < int(40 * k):
 					body.set_pixel(x, y, PAL["j"])
-	px(body, 48, 7, PAL["e"])
-	px(body, 52, 11, PAL["h"])
-	# bridle
-	rect(body, 44, 9, 1, 4, PAL["G"])
+	px(body, int(48 * k), int(7 * k), PAL["e"])
+	px(body, int(48 * k) + 1, int(7 * k), PAL["e"])
+	px(body, int(52 * k), int(11 * k), PAL["h"])
+	rect(body, int(44 * k), int(9 * k), 1, 5, PAL["G"])
 	outline(body, PAL["k"])
-	# caparison: drapes over body, scalloped hem
-	poly(cloth, PackedVector2Array([Vector2(9, 12), Vector2(36, 11), Vector2(40, 17), Vector2(40, 30), Vector2(8, 30), Vector2(7, 18)]), PAL["1"])
-	for x in range(8, 41):
-		if (x / 4) % 2 == 0:
-			px(cloth, x, 30, PAL["1"])
-			px(cloth, x, 31, PAL["2"])
-	for y in range(12, 31):
-		for x in range(7, 42):
+	# caparison with scalloped hem and diamond pattern (tinted)
+	poly(cloth, P.call([Vector2(9, 12), Vector2(36, 11), Vector2(40, 17), Vector2(40, 30), Vector2(8, 30), Vector2(7, 18)]), PAL["1"])
+	for x in range(int(8 * k), int(41 * k)):
+		if (x / 5) % 2 == 0:
+			px(cloth, x, int(30 * k), PAL["1"])
+			px(cloth, x, int(30 * k) + 1, PAL["1"])
+			px(cloth, x, int(30 * k) + 2, PAL["2"])
+	for y in range(int(11 * k), int(31 * k) + 3):
+		for x in range(int(7 * k), int(42 * k)):
 			if cloth.get_pixel(x, y).a > 0:
-				if y > 26 or x > 37:
+				if y > int(26 * k) or x > int(37 * k):
 					cloth.set_pixel(x, y, PAL["2"])
-				if (x + y) % 9 == 0 and y > 14 and y < 27:
+				if (x + y) % 11 == 0 and y > int(14 * k) and y < int(26 * k):
 					cloth.set_pixel(x, y, PAL["3"])
-	# head chanfron (armor) part of cloth layer for colour
-	poly(cloth, PackedVector2Array([Vector2(41, 4), Vector2(50, 8), Vector2(46, 10), Vector2(41, 8)]), PAL["2"])
-	var ol := new_img(56, 34)
-	ol.blit_rect(cloth, Rect2i(0, 0, 56, 34), Vector2i.ZERO)
+				if (x - y + 400) % 11 == 0 and y > int(14 * k) and y < int(26 * k):
+					cloth.set_pixel(x, y, PAL["3"])
+	# gold trim along the top of the caparison
+	for x in range(int(9 * k), int(37 * k)):
+		for y in range(int(10 * k), int(14 * k)):
+			if cloth.get_pixel(x, y).a > 0:
+				body.set_pixel(x, y, PAL["G"])
+				cloth.set_pixel(x, y, Color(0, 0, 0, 0))
+				break
+	poly(cloth, P.call([Vector2(41, 4), Vector2(50, 8), Vector2(46, 10), Vector2(41, 8)]), PAL["2"])
+	var ol := new_img(W, H)
+	ol.blit_rect(cloth, Rect2i(0, 0, W, H), Vector2i.ZERO)
 	outline(ol, PAL["k"])
-	# outline pixels of the cloth go into body layer so they stay dark
-	for y in 34:
-		for x in 56:
-			if ol.get_pixel(x, y).a > 0 and cloth.get_pixel(x, y).a == 0:
+	for y in H:
+		for x in W:
+			if ol.get_pixel(x, y).a > 0 and cloth.get_pixel(x, y).a == 0 and body.get_pixel(x, y).a == 0 or (ol.get_pixel(x, y).is_equal_approx(PAL["k"]) and cloth.get_pixel(x, y).a == 0):
 				body.set_pixel(x, y, PAL["k"])
 	save(body, "horse")
 	save(cloth, "horse_cloth")
 
 # ---------------------------------------------------------------- targets
 func gen_targets() -> void:
-	var t := new_img(18, 18)
-	circle(t, 9, 9, 8.5, PAL["W"])
-	circle(t, 9, 9, 6.5, PAL["R"])
-	circle(t, 9, 9, 4.5, PAL["W"])
-	circle(t, 9, 9, 2.5, PAL["R"])
-	circle(t, 9, 9, 1.0, PAL["Y"])
+	var t := new_img(26, 26)
+	circle(t, 13, 13, 12.0, PAL["k"])
+	circle(t, 13, 13, 11.0, PAL["W"])
+	circle(t, 13, 13, 9.0, PAL["R"])
+	circle(t, 13, 13, 7.0, PAL["W"])
+	circle(t, 13, 13, 5.0, PAL["R"])
+	circle(t, 13, 13, 2.5, PAL["Y"])
 	outline(t, PAL["k"])
 	save(t, "target")
-	var g := new_img(14, 14)
-	circle(g, 7, 7, 6.5, PAL["G"])
-	circle(g, 7, 7, 4.5, PAL["Y"])
-	circle(g, 7, 7, 2.5, PAL["G"])
-	circle(g, 7, 7, 1.0, PAL["W"])
-	px(g, 4, 4, PAL["W"])
+	var g := new_img(20, 20)
+	circle(g, 10, 10, 9.0, PAL["k"])
+	circle(g, 10, 10, 8.0, PAL["G"])
+	circle(g, 10, 10, 6.0, PAL["Y"])
+	circle(g, 10, 10, 3.5, PAL["G"])
+	circle(g, 10, 10, 1.5, PAL["W"])
+	px(g, 6, 6, PAL["W"])
+	px(g, 7, 5, PAL["W"])
 	outline(g, PAL["k"])
 	save(g, "target_gold")
 	# penalty target: the King's own portrait in a frame
-	var k := new_img(20, 22)
-	rect(k, 0, 0, 20, 22, PAL["g"])
-	rect(k, 1, 1, 18, 20, PAL["G"])
-	rect(k, 3, 3, 14, 16, PAL["u"])
-	paint(k, KING.slice(0, 12), 2, 4)
-	rect(k, 3, 19, 14, 2, PAL["G"])
+	var k := new_img(26, 28)
+	rect(k, 0, 0, 26, 28, PAL["g"])
+	rect(k, 1, 1, 24, 26, PAL["G"])
+	rect(k, 3, 3, 20, 22, PAL["u"])
+	paint(k, KING.slice(0, 14), 5, 5)
+	rect(k, 3, 25, 20, 2, PAL["G"])
+	# a red cross so the penalty portrait reads at a glance
+	for i in 18:
+		rect(k, 4 + i, 4 + i, 2, 2, PAL["R"])
+		rect(k, 21 - i, 4 + i, 2, 2, PAL["R"])
 	outline(k, PAL["k"])
 	save(k, "target_king")
 	# wooden post for standing targets
@@ -968,7 +992,7 @@ func _backwall(im: Image, top: int, stone: Color, dark: Color) -> void:
 # ---------------------------------------------------------------- icon
 func gen_icon() -> void:
 	var small := new_img(16, 16)
-	paint(small, HELMETS[4], 2, 4)
+	paint(small, HELMETS[4], 0, 1)
 	var team := Color8(222, 64, 78)
 	for y in 16:
 		for x in 16:

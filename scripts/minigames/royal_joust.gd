@@ -10,9 +10,9 @@ extends MinigameBase
 ## Formats: 2 knights = one bout, 3 = round robin, 4 = semis + 3rd place + final.
 ## A bout is best of three passes; an unhorsing wins it outright.
 
-const START_X := 46.0
-const D_IMPACT := 46.0
-const LANE_Y := [298.0, 324.0]
+const START_X := 52.0
+const D_IMPACT := 60.0
+const LANE_Y := [300.0, 334.0]
 const ATTACK_WINDUP := 0.15
 const ATTACK_ACTIVE := 0.22
 const ATTACK_SWEET := 0.26
@@ -21,7 +21,7 @@ const BLOCK_RAISE := 0.08
 const BLOCK_HOLD := 0.34
 const BLOCK_SWEET := 0.17
 const BLOCK_PERFECT := 0.06
-const LANCE_LOW := [18.0, -16.0]
+const LANCE_LOW := [24.0, -22.0]
 
 var bouts: Array = []
 var bout_idx: int = -1
@@ -62,7 +62,7 @@ func build() -> void:
 	start_line = "LET THE JOUST COMMENCE!"
 	use_timer = false
 	round_time = 600.0
-	add_background("bg_joust")
+	add_background("bg_joust", "clouds_day")
 	crowd = Crowd.new()
 	crowd.z_index = -50
 	crowd.setup([Rect2(2, 172, 246, 64), Rect2(392, 172, 246, 64)], 1.0, 11)
@@ -72,7 +72,7 @@ func build() -> void:
 	king.z_index = -49
 	world.add_child(king)
 	var fence := Art.sprite("joust_fence", 1, false)
-	fence.position = Vector2(0, 296)
+	fence.position = Vector2(0, 300)
 	fence.z_index = 2
 	world.add_child(fence)
 	var ui := CanvasLayer.new()
@@ -431,7 +431,7 @@ func _resolve() -> void:
 
 
 func _present(results: Dictionary, pts: Dictionary, unhorsed: Dictionary) -> void:
-	var mid: Vector2 = (riders[0].position + riders[1].position) * 0.5 + Vector2(0, -34)
+	var mid: Vector2 = (riders[0].position + riders[1].position) * 0.5 + Vector2(0, -44)
 	var any_hit := false
 	var big := false
 	for lane in 2:
@@ -464,13 +464,13 @@ func _present(results: Dictionary, pts: Dictionary, unhorsed: Dictionary) -> voi
 					word = "SHIELD DROOPED!"
 					col = Color(1, 0.5, 0.4)
 		if word != "":
-			fx.text(r.position + Vector2(0, -64), word, col, 8, 16, 1.1)
+			fx.text(r.position + Vector2(0, -86), word, col, 16, 16, 1.1)
 		if q == "good" or q == "perfect":
 			any_hit = true
 			var other: JoustRider = riders[1 - lane]
 			var od: String = results[cur[1 - lane]]["d"]
 			if od == "parry" or (od == "block" and q == "good"):
-				fx.sparks(other.position + Vector2(-other.facing * 2, -36), 14)
+				fx.sparks(other.position + Vector2(-other.facing * 6, -46), 16)
 				Sound.play("clang")
 				if od == "parry":
 					r.knight.flash(0.06)
@@ -491,7 +491,7 @@ func _present(results: Dictionary, pts: Dictionary, unhorsed: Dictionary) -> voi
 		crowd.cheer(1.4)
 		crows.scare(mid)
 		Sound.play("cheer", -2.0)
-		hud.announce("UNHORSED!", UiTheme.GOLD, Announcer.line("ko"), 1.2)
+		hud.ribbon("UNHORSED!", Announcer.line("ko"), UiTheme.GOLD)
 		punch_zoom(mid + Vector2(0, 20))
 	elif any_hit:
 		Fx.hitstop(0.07)
@@ -596,7 +596,7 @@ func _place_spectators() -> void:
 	for s in spectators:
 		(spectators[s] as Node).queue_free()
 	spectators.clear()
-	var spots := [Vector2(18, 352), Vector2(40, 352), Vector2(600, 352), Vector2(622, 352)]
+	var spots := [Vector2(16, 358), Vector2(44, 358), Vector2(596, 358), Vector2(624, 358)]
 	var i := 0
 	for p in players:
 		if cur.has(p.slot):
@@ -618,7 +618,7 @@ func _update_hud() -> void:
 		if cur.has(p.slot):
 			hud.set_value(p.slot, "RIDING!", UiTheme.GOLD)
 		elif players.size() == 3:
-			hud.set_value(p.slot, "BOUTS WON: %d" % int(rr_wins.get(p.slot, 0)))
+			hud.set_value(p.slot, str(int(rr_wins.get(p.slot, 0))), Color.WHITE, "BOUTS WON")
 		elif eliminated.has(p.slot):
 			hud.set_value(p.slot, "WATCHING", Color(0.7, 0.7, 0.7))
 		else:

@@ -9,6 +9,8 @@ static func backdrop(parent: Node, tex: String = "bg_menu", with_crowd: bool = t
 	parent.add_child(root)
 	var bg := Art.sprite(tex, 1, false)
 	root.add_child(bg)
+	if tex == "bg_menu" or tex == "bg_joust":
+		MinigameBase.add_clouds(root, "clouds_dusk" if tex == "bg_menu" else "clouds_day", 3.0)
 	var crowd: Crowd = null
 	if with_crowd and (tex == "bg_menu" or tex == "bg_joust"):
 		crowd = Crowd.new()
