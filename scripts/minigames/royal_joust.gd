@@ -51,8 +51,9 @@ var bout_winner: int = -1
 var press_marks: Array = []     # [gap, color]
 var start_gap: float = 1.0
 var meter: Node2D
-var bout_label: Label
-var pips: Label
+var bout_label: OutlineText
+var pips: OutlineText
+var plate: Panel
 var _gallop_t: float = 0.0
 var _rankings: Array = []
 
@@ -102,13 +103,15 @@ func build() -> void:
 	meter = Node2D.new()
 	meter.draw.connect(_draw_meter)
 	ui.add_child(meter)
-	bout_label = UiTheme.label("", 16, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
-	bout_label.position = Vector2(0, 62)
-	bout_label.size = Vector2(640, 18)
+	# dark plate under the meter holding the bout name and pass tally
+	plate = Panel.new()
+	plate.position = Vector2(220, 62)
+	plate.size = Vector2(200, 32)
+	plate.add_theme_stylebox_override("panel", UiTheme.dark_panel())
+	ui.add_child(plate)
+	bout_label = OutlineText.make("", 8, UiTheme.GOLD, Rect2(220, 66, 200, 10))
 	ui.add_child(bout_label)
-	pips = UiTheme.label("", 8, UiTheme.GOLD, HORIZONTAL_ALIGNMENT_CENTER)
-	pips.position = Vector2(0, 80)
-	pips.size = Vector2(640, 10)
+	pips = OutlineText.make("", 8, Color.WHITE, Rect2(220, 80, 200, 10))
 	ui.add_child(pips)
 	_plan_bouts()
 
@@ -203,7 +206,7 @@ func _start_bout() -> void:
 	var pa: PlayerInfo = Game.player(cur[0])
 	var pb: PlayerInfo = Game.player(cur[1])
 	bout_label.text = b["label"]
-	hud.announce(b["label"], UiTheme.GOLD, "%s  VS  %s" % [pa.display_name(), pb.display_name()], 1.0, 16)
+	hud.announce(b["label"], UiTheme.GOLD, "%s  VS  %s" % [pa.display_name(), pb.display_name()], 1.0, 24)
 	_update_hud()
 	_place_spectators()
 	phase = "card"
@@ -258,8 +261,7 @@ func _start_pass() -> void:
 func _pips_text() -> String:
 	var pa: PlayerInfo = Game.player(cur[0])
 	var pb: PlayerInfo = Game.player(cur[1])
-	return "%s %s   -   %s %s" % [pa.display_name(), "*".repeat(int(pass_wins[cur[0]])) + "-".repeat(2 - mini(2, int(pass_wins[cur[0]]))),
-		"*".repeat(int(pass_wins[cur[1]])) + "-".repeat(2 - mini(2, int(pass_wins[cur[1]]))), pb.display_name()]
+	return "%s   %d - %d   %s" % [pa.display_name(), int(pass_wins[cur[0]]), int(pass_wins[cur[1]]), pb.display_name()]
 
 
 func tick(delta: float) -> void:

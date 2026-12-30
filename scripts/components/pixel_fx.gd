@@ -75,9 +75,7 @@ func feathers(pos: Vector2, count: int = 6) -> void:
 
 
 func text(pos: Vector2, msg: String, color: Color = Color.WHITE, size: int = 8, rise: float = 18.0, dur: float = 0.9) -> void:
-	var l := UiTheme.label(msg, size, color, HORIZONTAL_ALIGNMENT_CENTER)
-	l.size = Vector2(160, 10 * size / 8.0)
-	l.position = pos - Vector2(80, 0)
+	var l := OutlineText.make(msg, size, color, Rect2(pos - Vector2(120, 0), Vector2(240, size + 6)))
 	l.z_index = 60
 	add_child(l)
 	var t := l.create_tween()

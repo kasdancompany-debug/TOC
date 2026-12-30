@@ -10,8 +10,8 @@ const PANEL_SIZE := Vector2(134, 34)
 var panels: Dictionary = {}   # slot -> {root, name, value, sub, hearts, style}
 var timer_label: Label
 var _timer_box: PanelContainer
-var _announce: Label
-var _sub: Label
+var _announce: OutlineText
+var _sub: OutlineText
 var _announce_tween: Tween
 var _ribbon: Control
 var _ribbon_text: Label
@@ -38,14 +38,10 @@ func setup(players: Array) -> void:
 	timer_label = UiTheme.label("", 16, UiTheme.GOLD, HORIZONTAL_ALIGNMENT_CENTER)
 	timer_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_timer_box.add_child(timer_label)
-	_announce = UiTheme.label("", 24, UiTheme.GOLD, HORIZONTAL_ALIGNMENT_CENTER)
-	_announce.position = Vector2(0, 110)
-	_announce.size = Vector2(640, 30)
+	_announce = OutlineText.make("", 24, UiTheme.GOLD, Rect2(0, 110, 640, 40))
 	_announce.visible = false
 	add_child(_announce)
-	_sub = UiTheme.label("", 8, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
-	_sub.position = Vector2(0, 142)
-	_sub.size = Vector2(640, 10)
+	_sub = OutlineText.make("", 16, Color.WHITE, Rect2(0, 146, 640, 22))
 	_sub.visible = false
 	add_child(_sub)
 	_build_ribbon()
@@ -187,10 +183,8 @@ func hide_timer() -> void:
 
 func announce(text: String, color: Color = UiTheme.GOLD, sub: String = "", dur: float = 1.3, size: int = 24) -> void:
 	_announce.text = text
-	_announce.add_theme_font_size_override("font_size", size)
-	_announce.add_theme_constant_override("shadow_offset_x", maxi(1, size / 8))
-	_announce.add_theme_constant_override("shadow_offset_y", maxi(1, size / 8))
-	_announce.add_theme_color_override("font_color", color)
+	_announce.font_size = size
+	_announce.color = color
 	_announce.visible = true
 	_announce.modulate.a = 1.0
 	_announce.position.y = 96
