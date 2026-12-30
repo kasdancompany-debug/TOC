@@ -17,7 +17,7 @@ const KNIGHTS := [
 		"title": "The Aggressive", "aggression": 0.97, "defense": 0.25, "accuracy": 0.5, "recklessness": 0.6, "reflex": 0.8,
 	},
 	{
-		"name": "LADY QUICKSHOT", "short": "QUICKSHOT", "color": 2, "helmet": 0, "emblem": 2,
+		"name": "LADY QUICKSHOT", "short": "QUICKSHOT", "color": 2, "helmet": 8, "emblem": 2,
 		"title": "The Eagle-Eyed", "aggression": 0.5, "defense": 0.5, "accuracy": 0.97, "recklessness": 0.1, "reflex": 0.8,
 	},
 	{
@@ -33,7 +33,7 @@ const KNIGHTS := [
 		"title": "The Gallant", "aggression": 0.55, "defense": 0.6, "accuracy": 0.75, "recklessness": 0.25, "reflex": 0.75,
 	},
 	{
-		"name": "THE BLACK KNIGHT", "short": "BLACK KNT", "color": 5, "helmet": 3, "emblem": 4,
+		"name": "THE BLACK KNIGHT", "short": "BLACK KNT", "color": 5, "helmet": 9, "emblem": 4,
 		"title": "The Merciless", "aggression": 0.85, "defense": 0.75, "accuracy": 0.9, "recklessness": 0.05, "reflex": 0.95,
 	},
 ]

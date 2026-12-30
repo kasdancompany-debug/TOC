@@ -166,6 +166,18 @@ const HELMETS := [
 		"....kpppekPk....", "....kppppppk....", "....kpPPPPpk....", ".....kppppk.....",
 		"......kkkk......", "................",
 	],
+	[
+		".....k1111k.....", "....k1112221k...", "...k11122222k...", "..k1112222222k..",
+		"..k11222kkkkkk..", "..k1122keeeeek..", "..k1122keWeWek..", "..k1122keeeeek..",
+		"..k11222keeek...", "...k11222kkk3k..", "...k112223333k..", "....k1122333k...",
+		".....kkkkkkk....", "................",
+	],
+	[
+		"W..............W", "LW............WL", "LLW..........WLL", ".LLWkkkkkkkkWLL.",
+		"..LkLWWLSSSSkL..", "...kLWSSSSSSDk..", "...kSSSeeeeeek..", "...kSSSSSSSSDk..",
+		"...kS1S1S1SSDk..", "...kDSSSSSSSDk..", "....kDSSSSSDk...", ".....kDDDDDk....",
+		"......kkkkk.....", "................",
+	],
 ]
 
 const SHIELD := [
@@ -221,6 +233,32 @@ const SWORD := [
 	"..kGGk.",
 	"..kYGk.",
 	"...kk..",
+]
+
+# spiked mace (cosmetic weapon for the Warlord helm); grip rows match the sword
+const MACE := [
+	"...W...",
+	"..kSk..",
+	".kLWSk.",
+	"WkWSSkW",
+	"kLSSSDk",
+	"WkSSDkW",
+	".kSSDk.",
+	"..kDk..",
+	"...W...",
+	"..kbk..",
+	"..kbk..",
+	"..kbk..",
+	"..kbk..",
+	"..kbk..",
+	"..kGk..",
+	"..kbk..",
+	"..kbk..",
+	"..kbk..",
+	"..kbk..",
+	"..kGk..",
+	"..kYk..",
+	"...k...",
 ]
 
 const BOW := [
@@ -535,6 +573,7 @@ func gen_knight() -> void:
 		paint(em, EMBLEMS[i], i * 5, 0)
 	save(em, "shield_emblems")
 	save(map_img(SWORD), "sword")
+	save(map_img(MACE), "mace")
 	save(map_img(KING), "king")
 	save(map_img(JESTER_FACE, 0), "jester_face")
 	var cf := new_img(24, 7)

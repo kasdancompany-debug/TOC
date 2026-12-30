@@ -173,6 +173,13 @@ func build_roster(knights: int, skill: float, forced_rivals: Array = []) -> void
 		p.helmet_idx = k["helmet"]
 		p.emblem_idx = k["emblem"]
 		p.color_idx = k["color"]
+		for sig in Cosmetics.SIGNATURE:
+			if not used_colors.has(sig[0]) and mode != Mode.CHAMPIONSHIP:
+				p.color_idx = sig[0]
+				p.helmet_idx = sig[1]
+				p.emblem_idx = sig[2]
+				p.custom_name = Cosmetics.color_name(sig[0]) + " KNIGHT"
+				break
 		if used_colors.has(p.color_idx):
 			for c in Cosmetics.BASE_COLORS:
 				if not used_colors.has(c):

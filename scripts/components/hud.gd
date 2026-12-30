@@ -73,11 +73,11 @@ func _make_panel(p: PlayerInfo, idx: int) -> void:
 		portrait.draw_rect(Rect2(1, 1, 22, 1), UiTheme.GOLD)
 		portrait.draw_rect(Rect2(1, 24, 22, 1), UiTheme.GOLD.darkened(0.3)))
 	row.add_child(portrait)
-	var hm := Art.sprite("helmet_metal", 8, false)
-	hm.frame = clampi(p.helmet_idx, 0, 7)
-	hm.position = Vector2(4, 7)
+	var hm := Art.sprite("helmet_metal", 10, false)
+	hm.frame = clampi(p.helmet_idx, 0, 9)
+	hm.position = Vector2(4, 3)
 	portrait.add_child(hm)
-	var ha := Art.sprite("helmet_accent", 8, false)
+	var ha := Art.sprite("helmet_accent", 10, false)
 	ha.frame = hm.frame
 	ha.modulate = p.tint()
 	ha.position = hm.position
@@ -86,8 +86,16 @@ func _make_panel(p: PlayerInfo, idx: int) -> void:
 	col.add_theme_constant_override("separation", 1)
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(col)
-	var name_text := (p.display_name() + " · CPU") if p.is_ai else (p.tag() + " · " + Cosmetics.color_name(p.color_idx))
-	var name_l := UiTheme.label(name_text, 8, p.ui_color())
+	var tag_plate := Control.new()
+	tag_plate.position = Vector2(0, 18)
+	tag_plate.size = Vector2(24, 8)
+	tag_plate.draw.connect(func():
+		var t := p.tag()
+		var w := UiTheme.font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+		tag_plate.draw_rect(Rect2(0, 0, 24, 8), Color(0.04, 0.02, 0.06, 0.9))
+		tag_plate.draw_string(UiTheme.font, Vector2(roundf((24 - w) * 0.5), 7), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.WHITE if not p.is_ai else Color(0.75, 0.75, 0.8)))
+	portrait.add_child(tag_plate)
+	var name_l := UiTheme.label(p.display_name(), 8, p.ui_color())
 	name_l.clip_text = true
 	name_l.custom_minimum_size = Vector2(96, 9)
 	col.add_child(name_l)

@@ -109,10 +109,10 @@ func debris_helmet(pos: Vector2, vel: Vector2, info: PlayerInfo) -> void:
 	var root := Node2D.new()
 	root.position = pos
 	add_child(root)
-	var m := Art.sprite("helmet_metal", 8)
-	m.frame = clampi(info.helmet_idx, 0, 7) if info else 0
+	var m := Art.sprite("helmet_metal", 10)
+	m.frame = clampi(info.helmet_idx, 0, 9) if info else 0
 	root.add_child(m)
-	var a := Art.sprite("helmet_accent", 8)
+	var a := Art.sprite("helmet_accent", 10)
 	a.frame = m.frame
 	a.modulate = info.tint() if info else Color.WHITE
 	root.add_child(a)

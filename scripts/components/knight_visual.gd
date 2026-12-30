@@ -67,10 +67,10 @@ func setup(p: PlayerInfo, show_tag: bool = true) -> void:
 	helmet = Node2D.new()
 	helmet.position = Vector2(0, HELMET_Y)
 	rig.add_child(helmet)
-	helmet_metal = Art.sprite("helmet_metal", 8, false)
+	helmet_metal = Art.sprite("helmet_metal", 10, false)
 	helmet_metal.offset = Vector2(-8, -12)
 	helmet.add_child(helmet_metal)
-	helmet_accent = Art.sprite("helmet_accent", 8, false)
+	helmet_accent = Art.sprite("helmet_accent", 10, false)
 	helmet_accent.offset = Vector2(-8, -12)
 	helmet.add_child(helmet_accent)
 	shield = Node2D.new()
@@ -103,9 +103,11 @@ func apply_cosmetics() -> void:
 	var t := info.tint()
 	body_cloth.modulate = t
 	cape_cloth.modulate = t.darkened(0.15)
-	helmet_metal.frame = clampi(info.helmet_idx, 0, 7)
-	helmet_accent.frame = clampi(info.helmet_idx, 0, 7)
+	helmet_metal.frame = clampi(info.helmet_idx, 0, 9)
+	helmet_accent.frame = clampi(info.helmet_idx, 0, 9)
 	helmet_accent.modulate = t
+	# the Warlord helm comes with a spiked mace (cosmetic only: same reach and timing)
+	sword.texture = Art.tex("mace" if info.helmet_idx == 9 else "sword")
 	(shield.get_node("Cloth") as Sprite2D).modulate = t
 	(shield.get_node("Emblem") as Sprite2D).frame = clampi(info.emblem_idx, 0, 7)
 	marker.queue_redraw()

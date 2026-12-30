@@ -12,7 +12,7 @@ const TROPHIES := [
 	{"id": "tier1", "name": "KNIGHT'S CREST", "desc": "Win The Knight's Challenge.", "reward": {"color": 9, "emblem": 5}},
 	{"id": "tier2", "name": "THE CROW'S CROWN", "desc": "Win The Royal Championship.", "reward": {"color": 11, "emblem": 6}},
 	{"id": "unhorse10", "name": "TERROR OF THE LISTS", "desc": "Unhorse 10 knights in the Royal Joust.", "reward": {"color": 10}},
-	{"id": "archer20", "name": "EAGLE EYE", "desc": "Score 20 or more in King's Archery.", "reward": {"emblem": 7}},
+	{"id": "archer20", "name": "EAGLE EYE", "desc": "Score 20 or more in King's Archery.", "reward": {}},
 	{"id": "crown20", "name": "HEAVY IS THE HEAD", "desc": "Hold the crown for 20 seconds in one round.", "reward": {"helmet": 7}},
 	{"id": "flawless", "name": "UNTOUCHABLE", "desc": "Win Castle Clash without losing a life.", "reward": {}},
 	{"id": "all_events", "name": "JACK OF ALL JOUSTS", "desc": "Win every event at least once.", "reward": {}},

@@ -124,7 +124,7 @@ func on_hit(atk: Knight, tgt: Knight, _kind: String, lethal: bool) -> void:
 		punch_zoom(tgt.global_position + Vector2(0, -12), 0.3)
 	elif _announce_cd <= 0.0 and randf() < 0.12:
 		_announce_cd = 4.0
-		fx.text(tgt.global_position + Vector2(0, -40), Announcer.line("hit"), UiTheme.GOLD)
+		fx.text(tgt.global_position + Vector2(0, -40), Announcer.line("hit"), atk.info.ui_color())
 
 
 func _on_knocked_out(k: Knight) -> void:
@@ -157,7 +157,7 @@ func _lose_life(k: Knight, how: String) -> void:
 		on_crown_lost(k)
 	if k.lives > 0:
 		_pending.append({"knight": k, "t": respawn_delay})
-		fx.text(k.global_position + Vector2(0, -36), Announcer.line("fall" if how == "fall" else "ko"), Color.WHITE)
+		fx.text(Vector2(k.global_position.x, minf(k.global_position.y, 320.0)) + Vector2(0, -36), Announcer.line("fall" if how == "fall" else "ko"), k.info.ui_color())
 	else:
 		_elim_frame.append(k.info.slot)
 		hud.ribbon("%s IS OUT!" % k.info.full_name(), Announcer.line("ko"), k.info.ui_color())

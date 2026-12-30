@@ -11,3 +11,6 @@ Common: in-game pixel style upscaled by integer factors only; crimson/black/anti
 | Library hero | 3840x1240 | Wide jousting lists panorama, no text |
 | Library logo | 1280x720 (transparent) | Logo alone |
 | Page background | 1438x810 | Dimmed stands and banners |
+
+## Generated key art
+`tools/cover.tscn` renders `marketing/art/cover_keyart.png` (1440x2304, Switch case ratio, top strip left clear for the platform banner; no rating badge until a real rating exists) and `steam_header_920x430.png` from the real game sprites.

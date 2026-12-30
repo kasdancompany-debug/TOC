@@ -157,9 +157,10 @@ func _join(device: int) -> void:
 			p.slot = i
 			p.device = device
 			p.is_ai = false
-			p.color_idx = Profile.last_look.get("color", 0) if i == 0 else i
-			p.helmet_idx = Profile.last_look.get("helmet", 0) if i == 0 else (i * 2) % 6
-			p.emblem_idx = Profile.last_look.get("emblem", 0) if i == 0 else i % 4
+			var sig: Array = Cosmetics.SIGNATURE[i]
+			p.color_idx = Profile.last_look.get("color", sig[0]) if i == 0 else sig[0]
+			p.helmet_idx = Profile.last_look.get("helmet", sig[1]) if i == 0 else sig[1]
+			p.emblem_idx = Profile.last_look.get("emblem", sig[2]) if i == 0 else sig[2]
 			if not Profile.colors.has(p.color_idx):
 				p.color_idx = 0
 			if not Profile.helmets.has(p.helmet_idx):

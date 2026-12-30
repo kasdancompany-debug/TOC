@@ -488,7 +488,7 @@ func _present(results: Dictionary, pts: Dictionary, unhorsed: Dictionary) -> voi
 					word = "SHIELD DROOPED!"
 					col = Color(1, 0.5, 0.4)
 		if word != "":
-			fx.text(r.position + Vector2(0, -80 - lane * 10), word, col, 8, 14, 1.0)
+			fx.text(r.position + Vector2(0, -80 - lane * 10), word, Game.player(slot).ui_color(), 8, 14, 1.0)
 		if q == "good" or q == "perfect":
 			any_hit = true
 			var other: JoustRider = riders[1 - lane]

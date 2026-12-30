@@ -33,11 +33,11 @@ func _ready() -> void:
 	_logo = Node2D.new()
 	add_child(_logo)
 	var logo := Art.sprite("logo", 1, false)
-	logo.position = Vector2(90, 2)
+	logo.position = Vector2(90, -6)
 	_logo.add_child(logo)
-	_logo.add_child(OutlineText.make("FOUR KNIGHTS. ONE CROWN. ABSOLUTELY NO DIGNITY.", 8, Color(1, 0.92, 0.75), Rect2(0, 136, 640, 12)))
-	var frame := MenuKit.panel(self, Rect2(226, 152, 188, 174), true)
-	var v := MenuKit.vbox(self, Vector2(240, 160), 160, 3)
+	_logo.add_child(OutlineText.make("FOUR KNIGHTS. ONE CROWN. ABSOLUTELY NO DIGNITY.", 8, Color(1, 0.92, 0.75), Rect2(0, 140, 640, 12)))
+	var frame := MenuKit.panel(self, Rect2(226, 156, 188, 174), true)
+	var v := MenuKit.vbox(self, Vector2(240, 164), 160, 3)
 	var first := MenuKit.button(v, "PLAY TOURNAMENT", func(): _go_mode(Game.Mode.TOURNAMENT))
 	MenuKit.button(v, "ROYAL CHAMPIONSHIP", func(): _go_mode(Game.Mode.CHAMPIONSHIP))
 	MenuKit.button(v, "QUICK PLAY", func(): _go_mode(Game.Mode.QUICK))
@@ -57,7 +57,7 @@ func _ready() -> void:
 
 ## Two mounted champions face off across the lists, flanked by knights on foot.
 func _build_cast() -> void:
-	var looks := [[0, 0], [1, 2], [3, 3], [4, 5]]
+	var looks: Array = Cosmetics.SIGNATURE
 	var riders := [[2, 4, 92.0, 1], [6, 1, 548.0, -1]]
 	for rd in riders:
 		var p := PlayerInfo.new()
@@ -76,7 +76,7 @@ func _build_cast() -> void:
 		var p := PlayerInfo.new()
 		p.color_idx = looks[i][0]
 		p.helmet_idx = looks[i][1]
-		p.emblem_idx = i % 4
+		p.emblem_idx = looks[i][2]
 		var kv := MenuKit.knight_preview(self, p, Vector2(xs[i], 358), 2)
 		kv.set_facing(1 if xs[i] < 320 else -1)
 		_heroes.append(kv)

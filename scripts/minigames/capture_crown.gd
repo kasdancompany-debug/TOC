@@ -206,7 +206,7 @@ func on_hit(atk: Knight, tgt: Knight, kind: String, lethal: bool) -> void:
 	super.on_hit(atk, tgt, kind, lethal)
 	if tgt.holding_crown and _protect <= 0.0:
 		_drop(tgt, 1 if tgt.global_position.x >= atk.global_position.x else -1)
-		fx.text(tgt.global_position + Vector2(0, -44), "STOLEN!" if randf() < 0.5 else "KNOCKED LOOSE!", UiTheme.GOLD)
+		fx.text(tgt.global_position + Vector2(0, -44), "STOLEN!" if randf() < 0.5 else "KNOCKED LOOSE!", atk.info.ui_color())
 		crows.scare(tgt.global_position, 200.0)
 
 
@@ -238,7 +238,7 @@ func _track_camping(k: Knight, delta: float) -> void:
 	var was := _camping
 	_camping = r.size.x < 40.0 and r.size.y < 40.0
 	if _camping and not was:
-		fx.text(k.global_position + Vector2(0, -50), "THE KING DEMANDS ACTION! MOVE!", Color(1, 0.5, 0.4))
+		fx.text(k.global_position + Vector2(0, -50), "THE KING DEMANDS ACTION! MOVE!", k.info.ui_color())
 		Sound.play("penalty", -6.0)
 
 

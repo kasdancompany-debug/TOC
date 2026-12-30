@@ -196,7 +196,7 @@ func _explode(p: Vector2) -> void:
 		if d.length() < 30.0:
 			var dir := signf(d.x) if absf(d.x) > 1.0 else (1.0 if randf() < 0.5 else -1.0)
 			kn.hazard_hit(Vector2(dir * (160.0 + kn.percent * 2.2), -260.0 - kn.percent))
-			fx.text(kn.global_position + Vector2(0, -40), "KABOOM!", Color(1, 0.6, 0.3))
+			fx.text(kn.global_position + Vector2(0, -40), "KABOOM!", kn.info.ui_color())
 
 
 func check_end() -> void:

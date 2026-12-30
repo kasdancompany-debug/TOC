@@ -10,20 +10,23 @@ var ai: AiProfile
 var color_idx: int = 0
 var helmet_idx: int = 0
 var emblem_idx: int = 0
+var custom_name: String = ""   # e.g. "PURPLE KNIGHT" for the signature lineup
 
 
 func display_name() -> String:
+	if custom_name != "":
+		return custom_name
 	if is_ai and cpu_id >= 0:
 		return CpuRoster.get_knight(cpu_id)["short"]
-	if is_ai:
-		return "CPU %d" % (slot + 1)
-	return "P%d" % (slot + 1)
+	return "%s KNIGHT" % Cosmetics.color_name(color_idx)
 
 
 func full_name() -> String:
+	if custom_name != "":
+		return custom_name
 	if is_ai and cpu_id >= 0:
 		return CpuRoster.get_knight(cpu_id)["name"]
-	return "%s KNIGHT (P%d)" % [Cosmetics.color_name(color_idx), slot + 1]
+	return "%s KNIGHT" % Cosmetics.color_name(color_idx)
 
 
 func tag() -> String:
@@ -48,4 +51,5 @@ func copy() -> PlayerInfo:
 	p.color_idx = color_idx
 	p.helmet_idx = helmet_idx
 	p.emblem_idx = emblem_idx
+	p.custom_name = custom_name
 	return p

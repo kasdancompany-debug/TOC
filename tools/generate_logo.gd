@@ -15,11 +15,13 @@ func _init() -> void:
 	var consts: Dictionary = (load("res://scripts/core/ui_theme.gd") as GDScript).get_script_constant_map()
 	var D: Dictionary = consts["D"]
 	var W := 460
-	var H := 136
+	var H := 148
+	# (title sits on a banner: line 1 at y=40, line 2 at y=72)
 	var mask := Image.create_empty(W, H, false, Image.FORMAT_RGBA8)
-	_word(mask, D, "TOURNAMENT", 3, 30, W)
-	_word(mask, D, "OF CROWS", 5, 66, W)
+	_word(mask, D, "TOURNAMENT", 3, 52, W)
+	_word(mask, D, "OF CROWS", 4, 84, W)
 	var out := Image.create_empty(W, H, false, Image.FORMAT_RGBA8)
+	_banner(out, W)
 	# crimson drop shadow
 	for y in H:
 		for x in W:
@@ -46,9 +48,9 @@ func _init() -> void:
 				out.set_pixel(x, y, c)
 	# crown above the title and crows
 	var crown := (load("res://assets/sprites/crown.png") as Texture2D).get_image()
-	_blit_scaled(out, crown, W / 2 - crown.get_width(), 0, 2)
+	_blit_scaled(out, crown, W / 2 - crown.get_width(), 24, 2)
 	var perch := (load("res://assets/sprites/crow_perch.png") as Texture2D).get_image()
-	_blit_scaled(out, perch, W - 78, 30, 3)
+	_blit_scaled(out, perch, W / 2 - 13, 2, 3)
 	var fly := (load("res://assets/sprites/crow_fly.png") as Texture2D).get_image()
 	var f1 := fly.get_region(Rect2i(0, 0, 12, 7))
 	_blit_scaled(out, f1, 14, 8, 2)
@@ -56,6 +58,38 @@ func _init() -> void:
 	out.save_png("res://assets/sprites/logo.png")
 	print("logo generated")
 	quit()
+
+
+## Crimson heraldic banner with gold trim and swallow-tail ends behind the title.
+func _banner(im: Image, W: int) -> void:
+	var red := Color8(150, 24, 44)
+	var red_dk := Color8(104, 14, 32)
+	var trim := Color8(232, 168, 44)
+	var x0 := 28
+	var x1 := W - 28
+	for y in range(42, 134):
+		for x in range(x0, x1):
+			var edge := 0
+			if x < x0 + 18:
+				edge = absi(y - 88) / 3
+				if x - x0 < 18 - edge:
+					continue
+			if x > x1 - 18:
+				edge = absi(y - 88) / 3
+				if x1 - x < 18 - edge:
+					continue
+			var c := red if (y / 6) % 2 == 0 else red.darkened(0.06)
+			if y < 46 or y > 129:
+				c = trim
+			elif y < 48 or y > 127:
+				c = K
+			if y > 112:
+				c = c.darkened(0.12) if c != trim and c != K else c
+			im.set_pixel(x, y, c)
+	# folds
+	for x in [x0 + 18, x1 - 19]:
+		for y in range(48, 128):
+			im.set_pixel(x, y, red_dk)
 
 
 func _word(im: Image, D: Dictionary, text: String, s: int, top: int, W: int) -> void:

@@ -104,7 +104,7 @@ func arena_tick(_delta: float) -> void:
 					fx.sparks(kn.global_position, 8)
 					Sound.play("hit")
 					Sound.play("boing", -4.0)
-					fx.text(kn.global_position + Vector2(0, -36), "OUCH!", Color(1, 0.5, 0.4))
+					fx.text(kn.global_position + Vector2(0, -36), "OUCH!", kn.info.ui_color())
 				kn.hazard_hit(Vector2(-kn.facing * 60.0, -380.0))
 
 

@@ -289,7 +289,7 @@ func _guard_break() -> void:
 	stun = stats.guard_break_stun
 	stamina = 0.0
 	arena.fx.sparks(global_position + Vector2(facing * 6, -12), 12)
-	arena.fx.text(global_position + Vector2(0, -40), "GUARD BROKEN!", Color(1, 0.6, 0.3))
+	arena.fx.text(global_position + Vector2(0, -40), "GUARD BROKEN!", info.ui_color())
 	Sound.play("clang", 0.0, 0.05, 0.7)
 
 

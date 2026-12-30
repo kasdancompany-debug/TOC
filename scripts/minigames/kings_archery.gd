@@ -236,7 +236,7 @@ func _hit_target(t: Dictionary, ar: Dictionary, dist: float) -> void:
 	scores[slot] = int(scores[slot]) + pts
 	Game.add_stat(slot, "targets")
 	var pos: Vector2 = t["pos"]
-	fx.text(pos + Vector2(0, -16), label, col, 8 if pts < 5 else 16, 20, 1.0)
+	fx.text(pos + Vector2(0, -16), label, p.ui_color(), 8 if pts < 5 else 16, 20, 1.0)
 	if pts < 0:
 		Sound.play("penalty")
 		Sound.play("aww", -6.0)
