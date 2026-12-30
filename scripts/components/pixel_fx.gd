@@ -74,7 +74,17 @@ func feathers(pos: Vector2, count: int = 6) -> void:
 	burst(pos, count, [Color(0.1, 0.08, 0.14), Color(0.25, 0.2, 0.35)], 20, 60, 30.0, 1.2, 2, Vector2.ZERO, PI, 2.0)
 
 
+var _recent_text: Array = []  # [pos, time]
+
+
 func text(pos: Vector2, msg: String, color: Color = Color.WHITE, size: int = 8, rise: float = 18.0, dur: float = 0.9) -> void:
+	# nudge upwards if another message is still showing nearby
+	var now := Time.get_ticks_msec() / 1000.0
+	_recent_text = _recent_text.filter(func(e): return now - float(e[1]) < 0.7)
+	for e in _recent_text:
+		if absf((e[0] as Vector2).x - pos.x) < 70.0 and absf((e[0] as Vector2).y - pos.y) < 12.0:
+			pos.y = (e[0] as Vector2).y - 12.0
+	_recent_text.append([pos, now])
 	var l := OutlineText.make(msg, size, color, Rect2(pos - Vector2(120, 0), Vector2(240, size + 6)))
 	l.z_index = 60
 	add_child(l)

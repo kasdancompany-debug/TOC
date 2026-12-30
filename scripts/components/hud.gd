@@ -38,7 +38,7 @@ func setup(players: Array) -> void:
 	timer_label = UiTheme.label("", 16, UiTheme.GOLD, HORIZONTAL_ALIGNMENT_CENTER)
 	timer_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_timer_box.add_child(timer_label)
-	_announce = OutlineText.make("", 24, UiTheme.GOLD, Rect2(0, 110, 640, 40))
+	_announce = OutlineText.make("", 27, UiTheme.GOLD, Rect2(0, 110, 640, 40))
 	_announce.visible = false
 	add_child(_announce)
 	_sub = OutlineText.make("", 16, Color.WHITE, Rect2(0, 146, 640, 22))
@@ -183,7 +183,7 @@ func hide_timer() -> void:
 
 func announce(text: String, color: Color = UiTheme.GOLD, sub: String = "", dur: float = 1.3, size: int = 24) -> void:
 	_announce.text = text
-	_announce.font_size = size
+	_announce.font_size = 27 if size >= 24 else (18 if size >= 16 else size)
 	_announce.color = color
 	_announce.visible = true
 	_announce.modulate.a = 1.0
@@ -215,8 +215,10 @@ func _build_ribbon() -> void:
 			_ribbon.draw_texture_rect(crow, Rect2(x, 8, 18, 16), false))
 	add_child(_ribbon)
 	_ribbon_text = UiTheme.label("", 16, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
-	_ribbon_text.position = Vector2(0, 6)
-	_ribbon_text.size = Vector2(640, 18)
+	_ribbon_text.add_theme_font_override("font", UiTheme.display)
+	_ribbon_text.add_theme_font_size_override("font_size", 18)
+	_ribbon_text.position = Vector2(0, 4)
+	_ribbon_text.size = Vector2(640, 20)
 	_ribbon.add_child(_ribbon_text)
 	_ribbon_sub = UiTheme.label("", 8, UiTheme.GOLD, HORIZONTAL_ALIGNMENT_CENTER)
 	_ribbon_sub.position = Vector2(0, 25)

@@ -44,7 +44,8 @@ func _ready() -> void:
 		["PERSONAL BESTS", UiTheme.GOLD],
 		["ARCHERY HIGH SCORE: %d" % Profile.high_scores["archery"], Color.WHITE],
 		["LONGEST CROWN HOLD: %d SEC" % Profile.high_scores["crown"], Color.WHITE],
-		["UNLOCKS: %d/%d COLOURS %d/%d HELMS %d/%d SHIELDS" % [Profile.colors.size(), Cosmetics.COLORS.size(), Profile.helmets.size(), Cosmetics.HELMETS.size(), Profile.emblems.size(), Cosmetics.EMBLEMS.size()], Color(1, 0.85, 0.7)],
+		["COLOURS %d/%d   HELMS %d/%d" % [Profile.colors.size(), Cosmetics.COLORS.size(), Profile.helmets.size(), Cosmetics.HELMETS.size()], Color(1, 0.85, 0.7)],
+		["SHIELDS %d/%d" % [Profile.emblems.size(), Cosmetics.EMBLEMS.size()], Color(1, 0.85, 0.7)],
 		["", Color.WHITE],
 		["ROYAL CHAMPIONSHIP", UiTheme.GOLD],
 	]
@@ -60,7 +61,7 @@ func _ready() -> void:
 		sp.add_child(lab)
 		yy += 13
 	var b := MenuKit.button(self, "BACK", func(): Game.goto("menu"))
-	b.position = Vector2(270, 332)
+	b.position = Vector2(280, 334)
 	b.size = Vector2(100, 22)
 	b.grab_focus()
 

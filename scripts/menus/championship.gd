@@ -5,7 +5,7 @@ extends Control
 func _ready() -> void:
 	MenuKit.backdrop(self, "bg_menu", true, 0.6)
 	MenuKit.title(self, "ROYAL CHAMPIONSHIP", 8, 24)
-	var sub := UiTheme.label("WIN A TIER TO UNLOCK THE NEXT. EACH VICTORY EARNS A TROPHY AND COSMETIC REWARDS.", 8, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
+	var sub := UiTheme.label("WIN A TIER TO UNLOCK THE NEXT. EACH WIN EARNS A TROPHY AND REWARDS.", 8, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
 	sub.position = Vector2(0, 36)
 	sub.size = Vector2(640, 10)
 	add_child(sub)
@@ -70,7 +70,7 @@ func _ready() -> void:
 			var kv := MenuKit.knight_preview(panel, info, Vector2(420 + i * 30, 80), 1)
 			kv.set_facing(-1)
 	var back := MenuKit.button(self, "BACK", func(): Game.goto("lobby"))
-	back.position = Vector2(270, 332)
+	back.position = Vector2(280, 334)
 	back.size = Vector2(100, 22)
 	if first:
 		first.grab_focus()

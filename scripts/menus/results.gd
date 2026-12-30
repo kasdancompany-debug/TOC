@@ -75,7 +75,8 @@ func _show_trophies() -> void:
 	for id in Game.last_trophies:
 		for t in Profile.TROPHIES:
 			if t["id"] == id:
-				var l := UiTheme.label("TROPHY EARNED: %s!  %s" % [t["name"], ("UNLOCKED: " + Profile.reward_text(t)) if Profile.reward_text(t) != "" else ""], 8, UiTheme.GOLD, HORIZONTAL_ALIGNMENT_CENTER)
+				var l := UiTheme.label("TROPHY: %s!" % t["name"] + (("  NEW: " + Profile.reward_text(t)) if Profile.reward_text(t) != "" else ""), 8, UiTheme.GOLD, HORIZONTAL_ALIGNMENT_CENTER)
+				l.autowrap_mode = TextServer.AUTOWRAP_WORD
 				l.position = Vector2(0, y)
 				l.size = Vector2(640, 10)
 				add_child(l)

@@ -94,9 +94,11 @@ func _ready() -> void:
 				ty += 11
 				var rw := Profile.reward_text(tr)
 				if rw != "":
-					var l3 := UiTheme.label("UNLOCKED " + rw, 8, Color.WHITE, HORIZONTAL_ALIGNMENT_RIGHT)
+					var l3 := UiTheme.label("NEW: " + rw, 8, Color.WHITE, HORIZONTAL_ALIGNMENT_RIGHT)
+					l3.autowrap_mode = TextServer.AUTOWRAP_WORD
 					l3.position = Vector2(400, ty)
 					l3.size = Vector2(232, 10)
+					ty += 10
 					add_child(l3)
 					ty += 13
 	var v := MenuKit.vbox(self, Vector2(486, 300), 146, 3)

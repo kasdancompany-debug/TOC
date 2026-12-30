@@ -8,7 +8,7 @@ const ONOFF := ["OFF", "ON"]
 func _ready() -> void:
 	MenuKit.backdrop(self, "bg_menu", true, 0.6)
 	MenuKit.title(self, "SETTINGS", 12, 24)
-	var v := MenuKit.vbox(self, Vector2(160, 50), 320, 4)
+	var v := MenuKit.vbox(self, Vector2(120, 46), 400, 3)
 	var master := _row(v, "MASTER VOLUME", PCT, roundi(Settings.master_volume * 10), func(i): Settings.master_volume = i / 10.0)
 	_row(v, "MUSIC VOLUME", PCT, roundi(Settings.music_volume * 10), func(i): Settings.music_volume = i / 10.0)
 	_row(v, "SOUND EFFECTS", PCT, roundi(Settings.sfx_volume * 10), func(i):
@@ -23,14 +23,14 @@ func _ready() -> void:
 	MenuKit.button(v, "CONTROLS & HOW TO PLAY", func(): Game.goto("howto"))
 	MenuKit.button(v, "BACK", _back)
 	master.grab_focus()
-	var note := UiTheme.label("SCREEN SHAKE OFF ALSO DISABLES CAMERA PUNCH-INS.  F11 / ALT+ENTER TOGGLES FULLSCREEN.", 8, Color(1, 1, 1, 0.75), HORIZONTAL_ALIGNMENT_CENTER)
+	var note := UiTheme.label("SHAKE OFF ALSO STOPS CAMERA PUNCH-INS.  F11: FULLSCREEN", 8, Color(1, 1, 1, 0.75), HORIZONTAL_ALIGNMENT_CENTER)
 	note.position = Vector2(0, 330)
 	note.size = Vector2(640, 10)
 	add_child(note)
 
 
 func _row(parent: Node, cap: String, vals: Array, start: int, cb: Callable) -> CycleRow:
-	var r := CycleRow.new().setup(cap, vals, start, 320)
+	var r := CycleRow.new().setup(cap, vals, start, 400)
 	r.value_changed.connect(func(i):
 		cb.call(i)
 		Settings.apply()

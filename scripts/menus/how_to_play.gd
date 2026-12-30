@@ -30,18 +30,17 @@ func _ready() -> void:
 		n.position = Vector2(36, y2)
 		n.size = Vector2(150, 10)
 		add_child(n)
-		var g := UiTheme.label(ev["goal"] + "  " + ev["how"][0], 8, Color.WHITE)
+		var g := UiTheme.label(ev["goal"], 8, Color.WHITE)
 		g.position = Vector2(170, y2)
 		g.size = Vector2(450, 10)
-		g.clip_text = true
 		add_child(g)
 		y2 += 22
-	var tour := UiTheme.label("TOURNAMENT: EVERY KNIGHT PLAYS EVERY EVENT. 1ST = 5 PTS, 2ND = 3, 3RD = 2, 4TH = 1. MOST POINTS IS CROWNED.\nTIES SHARE THE BETTER PLACE. A TIE FOR THE CROWN IS SETTLED BY A SUDDEN-DEATH JOUST.", 8, Color(1, 0.85, 0.7), HORIZONTAL_ALIGNMENT_CENTER)
+	var tour := UiTheme.label("TOURNAMENT: 1ST = 5 PTS, 2ND = 3, 3RD = 2, 4TH = 1. MOST POINTS IS CROWNED.\nTIES SHARE THE BETTER PLACE. A TIE FOR THE CROWN = SUDDEN-DEATH JOUST.", 8, Color(1, 0.85, 0.7), HORIZONTAL_ALIGNMENT_CENTER)
 	tour.position = Vector2(0, 278)
 	tour.size = Vector2(640, 24)
 	add_child(tour)
 	var b := MenuKit.button(self, "BACK", func(): Game.goto("menu"))
-	b.position = Vector2(270, 318)
+	b.position = Vector2(280, 320)
 	b.size = Vector2(100, 22)
 	b.grab_focus()
 

@@ -12,6 +12,10 @@ G=".../Godot_v4.8-stable_win64_console.exe"
 "$G" --headless --path . --import                                      # REQUIRED after new class_name or assets
 "$G" --headless --path . res://tests/check_all.tscn                    # every script/scene loads
 "$G" --headless --fixed-fps 60 --path . res://tests/test_runner.tscn -- --auto --sims=3   # unit + CPU sims (~40s)
+"$G" --headless --path . res://tests/ui_audit.tscn                     # text overflow / off-screen / missing glyph audit (must be 0)
+"$G" --path . res://tests/screens.tscn                                 # screenshot every screen -> %APPDATA%/KasdanStudios/TournamentOfCrows/screens
+"$G" --headless --path . --script res://tools/generate_logo.gd          # logo.png from display-font glyphs
+"$G" --headless --path . --export-release "Windows Desktop" builds/windows/TournamentOfCrows.exe
 "$G" --path . res://scenes/minigames/royal_joust.tscn -- --auto --shot=2,5   # screenshots -> %APPDATA%/KasdanStudios/TournamentOfCrows/shots
 ```
 Dev args (after `--`): `--auto` (all CPU, skip waits, no saves), `--shot=t1,t2`, `--quit=SEC`, `--debug-joust`.
@@ -27,6 +31,8 @@ Dev args (after `--`): `--auto` (all CPU, skip waits, no saves), `--shot=t1,t2`,
 ## Gotchas
 - Bash tool: heredocs containing apostrophes break; write patch scripts to the scratchpad with the Write tool.
 - GDScript: `:=` from Variant/Dictionary values is a parse error — use explicit types.
+- Fonts: `UiTheme.font` (5x7 body, 8px) and `UiTheme.display` (9px medieval caps; use 9/18/27/36). Labels >= 24 and buttons use display. Use `OutlineText` for text over scenery. Only glyphs in `UiTheme.G`/`D` exist — run ui_audit after text changes.
+- Test harness scenes must be Controls, or theme fonts won't inherit.
 - New `class_name` needs `--import` before scenes using it will load.
 - Headless audio driver fails (dummy) — harmless.
 

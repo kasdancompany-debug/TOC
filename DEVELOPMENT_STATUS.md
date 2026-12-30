@@ -16,6 +16,9 @@ _Last updated: 2026-12-30_
 - **Windows x86-64 release build** exported to `builds/windows/TournamentOfCrows.exe` (106 MB, PCK embedded) and launched successfully to the main menu.
 - Docs: README, GAME_DESIGN, ART_BIBLE, RELEASE_CHECKLIST, ASSET_LICENSES, KNOWN_ISSUES, FUTURE_IDEAS, docs/ (Steam, porting, AI disclosure, external asset requests), marketing/.
 
+- Feel pass: trauma shake + directional camera kicks, mini explosions/smoke/rings, launch trails, squash/stretch, hit jitter, shadows, ambient particles, vignette, HUD pops; mouse attack/block.
+- Presentation pass: medieval 9px display font for titles/buttons/announcements, generated gold logo with crown + crow, framed title menu with crow cursor, event intro cards with per-event controls as gamepad icons / keycaps for the actual input devices, ready chips, outlined text everywhere over scenery, UI audit test (0 issues), screenshots of every screen in docs/screenshots/.
+
 ## Next (polish backlog, highest impact first)
 1. Human playtest pass; tune joust windows, Castle Clash knockback, CPU difficulty.
 2. Treasure chamber dressing (curtains, chandeliers, stained glass), archery tents/fencing, clash mist + torches.

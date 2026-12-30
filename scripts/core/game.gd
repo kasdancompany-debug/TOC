@@ -23,6 +23,8 @@ const EVENTS := {
 	"joust": {
 		"name": "ROYAL JOUST", "scene": "res://scenes/minigames/royal_joust.tscn", "music": "joust",
 		"goal": "UNHORSE YOUR RIVAL! BEST OF THREE PASSES.",
+		"controls": [["attack", "LOWER LANCE - PRESS AT THE RED ZONE"], ["block", "RAISE SHIELD - PRESS AT THE BLUE ZONE"]],
+		"tip": "ONE MOVE PER PASS. TOO EARLY AND YOU ARE WIDE OPEN!",
 		"how": [
 			"ATTACK: LOWER YOUR LANCE. TIME IT TO THE CLASH!",
 			"BLOCK: RAISE YOUR SHIELD JUST BEFORE IMPACT.",
@@ -32,6 +34,8 @@ const EVENTS := {
 	"fight": {
 		"name": "KNIGHT FIGHT", "scene": "res://scenes/minigames/knight_fight.tscn", "music": "battle",
 		"goal": "LAST KNIGHT STANDING WINS. 2 LIVES EACH.",
+		"controls": [["move", "MOVE"], ["jump", "JUMP (TAP AGAIN TO DOUBLE JUMP)"], ["attack", "SWORD (HOLD UP OR DOWN TO AIM)"], ["block", "SHIELD (+ ATTACK = SHIELD BASH)"]],
+		"tip": "MIND THE SPIKES!",
 		"how": [
 			"JUMP: JUMP (TWICE FOR A DOUBLE JUMP)",
 			"ATTACK: SWORD. HOLD UP OR DOWN TO AIM IT.",
@@ -41,6 +45,8 @@ const EVENTS := {
 	"archery": {
 		"name": "KING'S ARCHERY", "scene": "res://scenes/minigames/kings_archery.tscn", "music": "battle",
 		"goal": "HIT THE MOST TARGETS BEFORE TIME RUNS OUT!",
+		"controls": [["move", "AIM YOUR BOW"], ["attack", "LOOSE AN ARROW"]],
+		"tip": "GOLD +5  ·  MOVING +2  ·  KING'S PORTRAIT -3!",
 		"how": [
 			"MOVE: AIM YOUR BOW.   ATTACK: LOOSE AN ARROW.",
 			"GOLD TARGETS +5.  MOVING +2.  STANDARD +1.",
@@ -50,6 +56,8 @@ const EVENTS := {
 	"crown": {
 		"name": "CAPTURE THE CROWN", "scene": "res://scenes/minigames/capture_crown.tscn", "music": "battle",
 		"goal": "HOLD THE CROW'S CROWN TO SCORE POINTS!",
+		"controls": [["move", "MOVE - TOUCH THE CROWN TO GRAB IT"], ["jump", "JUMP"], ["attack", "SWORD - KNOCK THE CROWN LOOSE"], ["block", "SHIELD"]],
+		"tip": "KEEP MOVING - CAMPERS SCORE NOTHING!",
 		"how": [
 			"GRAB THE CROWN BY TOUCHING IT.",
 			"HIT THE HOLDER TO KNOCK IT LOOSE.",
@@ -59,6 +67,8 @@ const EVENTS := {
 	"clash": {
 		"name": "CASTLE CLASH", "scene": "res://scenes/minigames/castle_clash.tscn", "music": "battle",
 		"goal": "KNOCK EVERYONE INTO THE MOAT! 2 LIVES EACH.",
+		"controls": [["move", "MOVE"], ["jump", "JUMP (TAP AGAIN TO DOUBLE JUMP)"], ["attack", "SWORD - EVERY HIT SENDS THEM FURTHER"], ["block", "SHIELD (+ ATTACK = SHIELD BASH)"]],
+		"tip": "THE BRIDGE IS CRUMBLING. WATCH FOR CANNONBALLS!",
 		"how": [
 			"EVERY HIT MAKES A KNIGHT FLY FURTHER.",
 			"SHIELD BASH (BLOCK + ATTACK) HITS HARD.",

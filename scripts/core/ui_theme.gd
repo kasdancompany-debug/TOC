@@ -69,41 +69,101 @@ const G := {
 	"[": ["##", "#.", "#.", "#.", "#.", "#.", "##"],
 	"]": ["##", ".#", ".#", ".#", ".#", ".#", "##"],
 	"·": ["..", "..", "..", "##", "##", "..", ".."],
+	"|": ["#", "#", "#", "#", "#", "#", "#"],
 	"$": ["..#..", ".####", "#.#..", ".###.", "..#.#", "####.", "..#.."],
 }
 
+
+## Display font: original 9px "tournament textura" capitals - heavy 2px stems, serif feet.
+const D := {
+	"A": ["..##..", ".####.", "##..##", "##..##", "######", "##..##", "##..##", "##..##", ".#...#"],
+	"B": ["#####.", "##..##", "##..##", "##.##.", "####..", "##.##.", "##..##", "##..##", "#####."],
+	"C": [".####.", "##..##", "##....", "##....", "##....", "##....", "##....", "##..##", ".####."],
+	"D": ["####..", "##.##.", "##..##", "##..##", "##..##", "##..##", "##..##", "##.##.", "####.."],
+	"E": ["######", "##...#", "##....", "##.#..", "####..", "##.#..", "##....", "##...#", "######"],
+	"F": ["######", "##...#", "##....", "##.#..", "####..", "##.#..", "##....", "##....", ".#...."],
+	"G": [".####.", "##..##", "##....", "##....", "##.###", "##..##", "##..##", "##..##", ".####."],
+	"H": ["##..##", "##..##", "##..##", "##..##", "######", "##..##", "##..##", "##..##", ".#...#"],
+	"I": ["####", ".##.", ".##.", ".##.", ".##.", ".##.", ".##.", ".##.", "####"],
+	"J": ["..####", "...##.", "...##.", "...##.", "...##.", "...##.", "##.##.", "##.##.", ".###.."],
+	"K": ["##..##", "##.##.", "####..", "###...", "###...", "####..", "##.##.", "##..##", ".#...#"],
+	"L": ["##....", "##....", "##....", "##....", "##....", "##....", "##....", "##...#", "######"],
+	"M": ["##...##", "###.###", "#######", "##.#.##", "##...##", "##...##", "##...##", "##...##", ".#....#"],
+	"N": ["##..##", "###.##", "######", "##.###", "##..##", "##..##", "##..##", "##..##", ".#...#"],
+	"O": [".####.", "##..##", "##..##", "##..##", "##..##", "##..##", "##..##", "##..##", ".####."],
+	"P": ["#####.", "##..##", "##..##", "##..##", "#####.", "##....", "##....", "##....", ".#...."],
+	"Q": [".####.", "##..##", "##..##", "##..##", "##..##", "##..##", "##.###", "##..##", ".###.#"],
+	"R": ["#####.", "##..##", "##..##", "##..##", "#####.", "##.##.", "##..##", "##..##", ".#...#"],
+	"S": [".####.", "##..##", "##....", ".##...", "..##..", "...##.", "....##", "##..##", ".####."],
+	"T": ["######", "#.##.#", "..##..", "..##..", "..##..", "..##..", "..##..", "..##..", "..###."],
+	"U": ["##..##", "##..##", "##..##", "##..##", "##..##", "##..##", "##..##", "##..##", ".####."],
+	"V": ["##..##", "##..##", "##..##", "##..##", "##..##", "##..##", ".####.", ".####.", "..##.."],
+	"W": ["##...##", "##...##", "##...##", "##...##", "##.#.##", "#######", "###.###", "##...##", ".#...#."],
+	"X": ["##..##", "##..##", ".####.", "..##..", "..##..", ".####.", "##..##", "##..##", ".#...#"],
+	"Y": ["##..##", "##..##", "##..##", ".####.", "..##..", "..##..", "..##..", "..##..", "..###."],
+	"Z": ["######", "#...##", "...##.", "..##..", "..##..", ".##...", "##....", "##...#", "######"],
+	"0": [".####.", "##..##", "##.###", "######", "###.##", "##..##", "##..##", "##..##", ".####."],
+	"1": ["..##.", ".###.", "####.", "..##.", "..##.", "..##.", "..##.", "..##.", "#####"],
+	"2": [".####.", "##..##", "....##", "...##.", "..##..", ".##...", "##....", "##...#", "######"],
+	"3": [".####.", "##..##", "....##", "....##", "..###.", "....##", "....##", "##..##", ".####."],
+	"4": ["...##.", "..###.", ".####.", "##.##.", "######", "...##.", "...##.", "...##.", "..####"],
+	"5": ["######", "##....", "##....", "#####.", "....##", "....##", "....##", "##..##", ".####."],
+	"6": [".####.", "##..##", "##....", "#####.", "##..##", "##..##", "##..##", "##..##", ".####."],
+	"7": ["######", "#...##", "....##", "...##.", "...##.", "..##..", "..##..", "..##..", "..##.."],
+	"8": [".####.", "##..##", "##..##", ".####.", "##..##", "##..##", "##..##", "##..##", ".####."],
+	"9": [".####.", "##..##", "##..##", "##..##", ".#####", "....##", "....##", "##..##", ".####."],
+	"!": ["##", "##", "##", "##", "##", "##", "..", "##", "##"],
+	"?": [".####.", "##..##", "....##", "...##.", "..##..", "..##..", "......", "..##..", "..##.."],
+	".": ["..", "..", "..", "..", "..", "..", "..", "##", "##"],
+	",": ["..", "..", "..", "..", "..", "..", "##", "##", ".#"],
+	"'": ["##", "##", ".#", "..", "..", "..", "..", "..", ".."],
+	"-": ["....", "....", "....", "....", "####", "....", "....", "....", "...."],
+	":": ["..", "..", "##", "##", "..", "..", "##", "##", ".."],
+	"&": [".###..", "##.##.", "##.##.", ".###..", "###.##", "##.##.", "##..#.", "##.##.", ".##.##"],
+	"·": ["..", "..", "..", "..", "##", "##", "..", "..", ".."],
+	"/": ["....##", "....##", "...##.", "...##.", "..##..", ".##...", ".##...", "##....", "##...."],
+	"<": ["...##", "..##.", ".##..", "##...", "##...", ".##..", "..##.", "...##", "....."],
+	">": ["##...", ".##..", "..##.", "...##", "...##", "..##.", ".##..", "##...", "....."],
+	"%": ["##...#", "##..##", "...##.", "..##..", "..##..", ".##...", "##..##", "#...##", "......"],
+	"+": ["....", "....", ".##.", ".##.", "####", ".##.", ".##.", "....", "...."],
+}
+
 var font: FontFile
+var display: FontFile
 var theme: Theme
 
 
 func _ready() -> void:
 	font = build_font()
+	display = build_font(D, 9, 2)
+	display.fallbacks = [font]
 	theme = build_theme()
 	ThemeDB.fallback_font = font
 	ThemeDB.fallback_font_size = 8
 	get_tree().root.theme = theme
 
 
-func build_font() -> FontFile:
-	var keys: Array = G.keys()
+func build_font(glyphs: Dictionary = G, rows_h: int = 7, desc: int = 2) -> FontFile:
+	var keys: Array = glyphs.keys()
 	var cols := 16
-	var cw := 6
-	var chh := 8
+	var cw := 8
+	var chh := rows_h + 1
+	var fs := rows_h + 1
 	var img := Image.create_empty(cols * cw, int(ceil(keys.size() / float(cols))) * chh, false, Image.FORMAT_RGBA8)
 	var f := FontFile.new()
-	f.fixed_size = 8
+	f.fixed_size = fs
 	f.fixed_size_scale_mode = TextServer.FIXED_SIZE_SCALE_INTEGER_ONLY
 	f.antialiasing = TextServer.FONT_ANTIALIASING_NONE
 	f.generate_mipmaps = false
 	f.allow_system_fallback = false
-	var sz := Vector2i(8, 0)
+	var sz := Vector2i(fs, 0)
 	for i in keys.size():
 		var ch: String = keys[i]
-		var rows: Array = G[ch]
+		var rows: Array = glyphs[ch]
 		var w := (rows[0] as String).length()
 		var gx := (i % cols) * cw
 		var gy := (i / cols) * chh
-		for y in 7:
+		for y in rows_h:
 			var row: String = rows[y]
 			for x in w:
 				if row[x] == "#":
@@ -112,16 +172,16 @@ func build_font() -> FontFile:
 		if ch.to_lower() != ch:
 			codes.append(ch.to_lower().unicode_at(0))
 		for code in codes:
-			f.set_glyph_advance(0, 8, code, Vector2(w + 1, 0))
-			f.set_glyph_offset(0, sz, code, Vector2(0, -7))
-			f.set_glyph_size(0, sz, code, Vector2(w, 7))
-			f.set_glyph_uv_rect(0, sz, code, Rect2(gx, gy, w, 7))
+			f.set_glyph_advance(0, fs, code, Vector2(w + 1, 0))
+			f.set_glyph_offset(0, sz, code, Vector2(0, -rows_h))
+			f.set_glyph_size(0, sz, code, Vector2(w, rows_h))
+			f.set_glyph_uv_rect(0, sz, code, Rect2(gx, gy, w, rows_h))
 			f.set_glyph_texture_idx(0, sz, code, 0)
-	f.set_glyph_advance(0, 8, 32, Vector2(4, 0))
+	f.set_glyph_advance(0, fs, 32, Vector2(4 if fs == 8 else 5, 0))
 	f.set_glyph_size(0, sz, 32, Vector2.ZERO)
 	f.set_texture_image(0, sz, 0, img)
-	f.set_cache_ascent(0, 8, 7.0)
-	f.set_cache_descent(0, 8, 2.0)
+	f.set_cache_ascent(0, fs, float(rows_h))
+	f.set_cache_descent(0, fs, float(desc))
 	return f
 
 
@@ -148,18 +208,19 @@ func build_theme() -> Theme:
 	t.set_constant("shadow_offset_y", "Label", 1)
 	t.set_constant("line_spacing", "Label", 2)
 
-	t.set_stylebox("normal", "Button", _box(PARCHMENT, INK))
-	t.set_stylebox("hover", "Button", _box(PARCHMENT, INK))
-	var focus := _box(Color(1.0, 0.93, 0.7), CRIMSON)
+	t.set_stylebox("normal", "Button", _box(PARCHMENT, INK, 2, 8, 4))
+	t.set_stylebox("hover", "Button", _box(PARCHMENT, INK, 2, 8, 4))
+	var focus := _box(Color(1.0, 0.93, 0.7), CRIMSON, 2, 8, 4)
 	t.set_stylebox("focus", "Button", focus)
-	t.set_stylebox("pressed", "Button", _box(PARCHMENT_DARK, INK))
-	t.set_stylebox("disabled", "Button", _box(Color(0.6, 0.55, 0.48), Color(0.35, 0.3, 0.28)))
+	t.set_stylebox("pressed", "Button", _box(PARCHMENT_DARK, INK, 2, 8, 4))
+	t.set_stylebox("disabled", "Button", _box(Color(0.6, 0.55, 0.48), Color(0.35, 0.3, 0.28), 2, 8, 4))
 	t.set_color("font_color", "Button", INK)
 	t.set_color("font_hover_color", "Button", INK)
 	t.set_color("font_focus_color", "Button", CRIMSON)
 	t.set_color("font_pressed_color", "Button", INK)
 	t.set_color("font_disabled_color", "Button", Color(0.3, 0.26, 0.24))
-	t.set_font_size("font_size", "Button", 16)
+	t.set_font("font", "Button", display)
+	t.set_font_size("font_size", "Button", 9)
 
 	var panel := _box(PARCHMENT, INK, 2, 8, 6)
 	t.set_stylebox("panel", "PanelContainer", panel)
@@ -183,6 +244,10 @@ func label(text: String, size: int = 8, color: Color = Color.WHITE, align: Horiz
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", color)
 	l.horizontal_alignment = align
+	if size >= 24:
+		l.add_theme_font_override("font", display)
+		size = int(size / 9.0) * 9
+		l.add_theme_font_size_override("font_size", size)
 	if size >= 16:
 		l.add_theme_constant_override("shadow_offset_x", size / 8)
 		l.add_theme_constant_override("shadow_offset_y", size / 8)

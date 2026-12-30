@@ -23,6 +23,11 @@ static func backdrop(parent: Node, tex: String = "bg_menu", with_crowd: bool = t
 	root.add_child(crows)
 	for x in [40.0, 150.0, 470.0, 590.0]:
 		crows.add_perch(Vector2(x, 164), randf() < 0.5)
+	var cl := CanvasLayer.new()
+	cl.layer = 5
+	var cursor := MenuCursor.new()
+	cl.add_child(cursor)
+	parent.add_child(cl)
 	if dim > 0.0:
 		var c := ColorRect.new()
 		c.color = Color(0.06, 0.03, 0.09, dim)
@@ -39,7 +44,7 @@ static func title(parent: Node, text: String, y: float = 14.0, size: int = 24, c
 	return l
 
 
-static func button(parent: Node, text: String, cb: Callable, size: int = 16) -> Button:
+static func button(parent: Node, text: String, cb: Callable, size: int = 9) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.focus_mode = Control.FOCUS_ALL
@@ -69,12 +74,28 @@ static func panel(parent: Node, rect: Rect2, dark: bool = false) -> Panel:
 	p.size = rect.size
 	p.add_theme_stylebox_override("panel", UiTheme.dark_panel() if dark else UiTheme.parchment_panel())
 	parent.add_child(p)
+	add_corners(p, UiTheme.GOLD if dark else UiTheme.CRIMSON)
 	return p
+
+
+## Gold heraldic corner ornaments for any panel.
+static func add_corners(c: Control, col: Color) -> void:
+	var deco := Control.new()
+	deco.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	deco.set_anchors_preset(Control.PRESET_FULL_RECT)
+	deco.draw.connect(func():
+		var s := deco.size
+		var k := Color(0.06, 0.03, 0.08)
+		for corner in [Vector2(0, 0), Vector2(s.x - 6, 0), Vector2(0, s.y - 6), Vector2(s.x - 6, s.y - 6)]:
+			deco.draw_rect(Rect2(corner - Vector2(1, 1), Vector2(8, 8)), k)
+			deco.draw_rect(Rect2(corner, Vector2(6, 6)), col)
+			deco.draw_rect(Rect2(corner + Vector2(2, 2), Vector2(2, 2)), col.lightened(0.5)))
+	c.add_child(deco)
 
 
 static func hint(parent: Node, text: String) -> Label:
 	var l := UiTheme.label(text, 8, Color(1, 1, 1, 0.85), HORIZONTAL_ALIGNMENT_CENTER)
-	l.position = Vector2(0, 346)
+	l.position = Vector2(0, 344)
 	l.size = Vector2(640, 10)
 	parent.add_child(l)
 	return l

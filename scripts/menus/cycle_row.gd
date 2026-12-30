@@ -15,7 +15,7 @@ func setup(cap: String, vals: Array, start: int, width: float = 300.0) -> CycleR
 	index = clampi(start, 0, maxi(0, vals.size() - 1))
 	custom_minimum_size = Vector2(width, 0)
 	focus_mode = Control.FOCUS_ALL
-	add_theme_font_size_override("font_size", 16)
+	add_theme_font_size_override("font_size", 9)
 	alignment = HORIZONTAL_ALIGNMENT_LEFT
 	focus_entered.connect(func(): Sound.play("menu_move", -4.0))
 	mouse_entered.connect(func(): grab_focus())
